@@ -164,8 +164,14 @@
                     <button
                         type="button"
                         id="sharePortalBtn"
-                        class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-[11px] sm:text-xs border border-white/15 transition cursor-pointer inline-flex items-center justify-center"
+                        class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-[11px] sm:text-xs border border-white/15 transition cursor-pointer inline-flex items-center justify-center gap-1"
                     >
+                        <svg class="w-3.5 h-3.5 text-[#00D65B] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+                        </svg>
                         <span class="truncate">Compartir</span>
                     </button>
                     <a
@@ -396,7 +402,7 @@
                     class="launcher-item app-launcher-tile bg-white rounded-3xl border border-slate-200 hover:border-[#0052FF] p-4 shadow-sm hover:shadow-md flex flex-col items-center text-center justify-between"
                 >
                     <a
-                        href="https://soyconectaplus.com/emilatto-mundoqhea/?utm_source=conectaplus&utm_medium=portal"
+                        href="https://soyconectaplus.com/emillatto-mundoqhea/?utm_source=conectaplus&utm_medium=portal"
                         target="_blank"
                         rel="noopener noreferrer"
                         data-track-biz="Que hable el azucar"
@@ -421,7 +427,7 @@
 
                     <div class="w-full grid grid-cols-2 gap-1.5 mt-3.5 pt-3 border-t border-slate-100">
                         <a
-                            href="https://soyconectaplus.com/emilatto-mundoqhea/?utm_source=conectaplus&utm_medium=portal"
+                            href="https://soyconectaplus.com/emillatto-mundoqhea/?utm_source=conectaplus&utm_medium=portal"
                             target="_blank"
                             rel="noopener noreferrer"
                             data-track-biz="Que hable el azucar"
@@ -565,214 +571,191 @@
                     <button type="button" data-slide="1" aria-label="Ir a ventaja 2" class="slide-dot h-1.5 w-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer"></button>
                     <button type="button" data-slide="2" aria-label="Ir a ventaja 3" class="slide-dot h-1.5 w-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer"></button>
                     <button type="button" data-slide="3" aria-label="Ir a ventaja 4" class="slide-dot h-1.5 w-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer"></button>
+                    <button type="button" data-slide="4" aria-label="Ir a ventaja 5" class="slide-dot h-1.5 w-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer"></button>
                 </div>
             </div>
         </section>
 
-        <!-- Separador Editorial hacia los Dos Productos Estrella de Conecta+ -->
+        <!-- Separador Editorial hacia los Tres Productos Estrella de Conecta+ -->
         <div id="productos-estrella" class="pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-t border-slate-200/80">
             <div>
                 <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0052FF]">
-                    Soluciones para Comerciantes y Empresas
+                    Soluciones para Hogares, Comerciantes y Empresas
                 </span>
                 <h2 class="text-xl sm:text-2xl font-black text-[#040D21] mt-1">
-                    Nuestros Dos Productos Estrella
+                    Nuestros Tres Productos Estrella
                 </h2>
             </div>
             <p class="text-xs text-slate-500">
-                Tecnología creada por <strong class="text-[#040D21]">Conecta+</strong> para vender más y administrar mejor.
+                Tecnología creada por <strong class="text-[#040D21]">Conecta+</strong> para proteger a tu mascota, administrar mejor y vender más.
             </p>
         </div>
 
-        <!-- PRODUCTO ESTRELLA 1: SITIOS WEB INTELIGENTES + TARJETA INTELIGENTE -->
-        <section id="servicios" aria-label="Producto Estrella 1: Sitios Web y Tarjeta Inteligente">
-            <div class="bg-[#061536] text-white rounded-[2rem] p-6 sm:p-10 border border-[#00D65B]/35 relative overflow-hidden shadow-2xl">
-                <!-- Capa ambiental limitada exclusivamente a la franja superior -->
-                <div class="pointer-events-none absolute top-0 left-0 right-0 h-44 overflow-hidden" aria-hidden="true">
-                    <img
-                        src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
-                        alt=""
-                        class="absolute -top-6 -right-4 w-72 sm:w-96 h-auto object-cover opacity-[0.22] rotate-6 scale-110"
-                    >
-                    <img
-                        src="https://i.postimg.cc/5yGc6Wty/Whats-App-Image-2026-08-06-at-8-05-41-PM-(5).jpg"
-                        alt=""
-                        class="absolute -top-10 left-1/3 w-64 sm:w-80 h-auto object-cover opacity-[0.16] -rotate-6 scale-105 hidden sm:block"
-                    >
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#061536]/40 via-[#061536]/80 to-[#061536]"></div>
-                </div>
+        <!-- PRODUCTO ESTRELLA 1: CONECTA PLUS MASCOTAS (PLACA NFC + QR) -->
+        <section id="conecta-mascotas" aria-label="Producto Estrella 1: Conecta Plus Mascotas">
+            <div class="bg-[#051B2E] text-white rounded-[2rem] p-6 sm:p-10 border border-cyan-400/35 relative overflow-hidden shadow-2xl">
+                <!-- Aura ambiental superior -->
+                <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-[#00D65B]/15 blur-3xl" aria-hidden="true"></div>
 
                 <!-- Encabezado Editorial -->
-                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-7 border-b border-white/15">
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-7 border-b border-cyan-300/20">
                     <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#040D21] p-2.5 border border-[#00D65B]/50 shadow-lg shadow-[#00D65B]/10 flex items-center justify-center shrink-0">
-                            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="webStarGrad" x1="35" y1="20" x2="75" y2="100" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#0052FF"/>
-                                        <stop offset="55%" stop-color="#0095D9"/>
-                                        <stop offset="100%" stop-color="#00D65B"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect x="14" y="24" width="7" height="7" rx="1" fill="#0052FF"/>
-                                <rect x="26" y="22" width="8" height="8" rx="1" fill="#0052FF"/>
-                                <rect x="20" y="36" width="8" height="8" rx="1" fill="#0052FF"/>
-                                <rect x="14" y="48" width="7" height="7" rx="1" fill="#0052FF"/>
-                                <rect x="24" y="54" width="8" height="8" rx="1" fill="#0066FF"/>
-                                <path d="M84 37C77.5 30 68.5 26 58.5 26C39.5 26 25 41 25 60C25 79 39.5 94 58.5 94C68.5 94 77.5 90 84 83L73 72C69.2 76.2 64.2 78.5 58.5 78.5C48 78.5 40.5 70.5 40.5 60C40.5 49.5 48 41.5 58.5 41.5C64.2 41.5 69.2 43.8 73 48L84 37Z" fill="url(#webStarGrad)"/>
-                                <path d="M87 43H97V55H109V65H97V77H87V65H75V55H87V43Z" fill="#00D65B"/>
-                            </svg>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-2 border border-cyan-400/50 shadow-lg shadow-cyan-400/15 flex items-center justify-center shrink-0">
+                            <img
+                                src="https://i.postimg.cc/6QZqW6GR/logo-vertical-mascotas.png"
+                                alt="Logo Conecta Plus Mascotas"
+                                onerror="this.src='https://placehold.co/96x96/FFFFFF/040D21?text=CPM'"
+                                class="w-full h-full object-contain"
+                            >
                         </div>
                         <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#00D65B]/20 border border-[#00D65B]/40 text-[#00D65B] text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-                                <span>★ Producto Estrella 01</span>
+                            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-400/40 text-cyan-200 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                                <span>★ Producto Estrella 01 · Creación Conecta+</span>
                             </div>
                             <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">
-                                Sitios Web Apps <span class="text-[#00D65B] font-bold">+ Tarjeta Inteligente</span>
+                                Conecta Plus Mascotas <span class="text-cyan-300 font-bold">· Placa Inteligente NFC + QR</span>
                             </h3>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
                         <a
-                            href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20crear%20el%20Sitio%20Web%20App%20%2B%20Tarjeta%20Inteligente%20para%20mi%20negocio."
+                            href="https://mascotas.soyconectaplus.com/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            data-track-product="Sitios Web Apps + Tarjeta NFC"
-                            class="px-5 py-2.5 rounded-xl bg-[#00D65B] hover:bg-[#00e863] text-[#040D21] font-extrabold text-xs shadow-md shadow-[#00D65B]/20 transition"
+                            data-track-product="Web Conecta Plus Mascotas"
+                            class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#040D21] font-extrabold text-xs shadow-md shadow-cyan-400/20 transition"
                         >
-                            Quiero el mío →
+                            Ver plataforma →
+                        </a>
+                        <a
+                            href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20pedir%20la%20Placa%20QR%20%2B%20NFC%20de%20Conecta%20Plus%20Mascotas."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-track-product="Pedir Placa Mascotas"
+                            class="px-4 py-2.5 rounded-xl bg-[#00D65B] hover:bg-[#00e863] text-[#040D21] font-extrabold text-xs shadow-md shadow-[#00D65B]/20 transition"
+                        >
+                            Pedir placa ahora
                         </a>
                     </div>
                 </div>
 
-                <!-- Cuerpo Espaciado: Escaparate Visual + 6 Beneficios Ordenados -->
+                <!-- Cuerpo Espaciado: Ficha Visual + Qué Incluye + Cómo Funciona -->
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-7">
-                    <!-- Columna Izquierda: Visor de Imágenes -->
+                    <!-- Columna Izquierda: Tarjeta Visual de la Placa + Qué Incluye -->
                     <div class="lg:col-span-5 flex flex-col items-center">
-                        <div class="w-full max-w-[360px] bg-[#040D21] rounded-[2rem] p-3 border border-white/15 shadow-2xl space-y-3">
-                            <div class="relative rounded-2xl overflow-hidden bg-[#06132E] border border-white/10">
-                                <img
-                                    id="webShowcaseImg"
-                                    src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
-                                    alt="Ejemplo Sitio Web + Tarjeta Inteligente"
-                                    onerror="this.onerror=null;this.src='https://placehold.co/400x520/040D21/00D65B?text=Conecta%2B+Web';"
-                                    class="w-full max-h-[460px] object-contain mx-auto block transition-all duration-300"
-                                >
+                        <div class="w-full max-w-[360px] bg-[#041220] rounded-[2rem] p-5 border border-cyan-400/25 shadow-2xl space-y-4">
+                            <!-- Escaparate de Marca Conecta Plus Mascotas -->
+                            <div class="rounded-2xl bg-gradient-to-br from-white via-slate-50 to-cyan-50 border border-cyan-200/60 p-5 text-center space-y-3 relative overflow-hidden shadow-inner">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#040D21] text-[#00D65B] text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
+                                    Incluye 1 Año de Protección
+                                </span>
+
+                                <div class="py-1 flex items-center justify-center">
+                                    <img
+                                        src="https://i.postimg.cc/6QZqW6GR/logo-vertical-mascotas.png"
+                                        alt="Marca Oficial Conecta Plus Mascotas"
+                                        onerror="this.src='https://placehold.co/220x220/FFFFFF/040D21?text=Conecta+Plus+Mascotas'"
+                                        class="w-40 sm:w-44 h-auto max-h-44 object-contain mx-auto drop-shadow-sm"
+                                    >
+                                </div>
+
+                                <div class="pt-1 border-t border-slate-200/80 space-y-0.5">
+                                    <p class="text-xs font-extrabold text-[#040D21]">
+                                        Sin apps ni mensualidades
+                                    </p>
+                                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                                        Se escanea con la cámara o acercando cualquier celular al chip NFC.
+                                    </p>
+                                </div>
                             </div>
 
-                            <div class="px-1 text-center">
-                                <p id="webShowcaseTag" class="text-[10px] font-extrabold uppercase tracking-widest text-[#00D65B]">
-                                    Ejemplo 01 · Restaurantes y Comidas
+                            <!-- Bloque: ¿Qué incluye tu compra? -->
+                            <div class="bg-[#092238] border border-white/10 rounded-2xl p-4 space-y-2">
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
+                                    ¿Qué incluye tu compra?
                                 </p>
-                                <p id="webShowcaseCaption" class="text-xs font-semibold text-slate-200 mt-0.5">
-                                    Carta interactiva, carrito y pedidos directos a WhatsApp
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                                <button
-                                    type="button"
-                                    data-web-src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
-                                    data-web-tag="Ejemplo 01 · Restaurantes y Comidas"
-                                    data-web-caption="Carta interactiva, carrito y pedidos directos a WhatsApp"
-                                    class="web-thumb-btn flex items-center gap-2 p-2 rounded-xl bg-white/10 border-2 border-[#00D65B] text-left transition cursor-pointer"
-                                >
-                                    <img
-                                        src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
-                                        alt="Diseño 1 Web Conecta+"
-                                        class="w-9 h-9 rounded-lg object-cover shrink-0"
-                                    >
-                                    <div class="min-w-0">
-                                        <p class="text-[11px] font-bold text-white truncate">Menú App</p>
-                                        <p class="text-[10px] text-[#00D65B] truncate">Diseño 1</p>
-                                    </div>
-                                </button>
-
-                                <button
-                                    type="button"
-                                    data-web-src="https://i.postimg.cc/5yGc6Wty/Whats-App-Image-2026-08-06-at-8-05-41-PM-(5).jpg"
-                                    data-web-tag="Ejemplo 02 · Empresas y Campo"
-                                    data-web-caption="Sitio web inteligente 24/7 + Tarjeta NFC y QR"
-                                    class="web-thumb-btn flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-transparent text-left transition cursor-pointer"
-                                >
-                                    <img
-                                        src="https://i.postimg.cc/5yGc6Wty/Whats-App-Image-2026-08-06-at-8-05-41-PM-(5).jpg"
-                                        alt="Diseño 2 Web Conecta+"
-                                        class="w-9 h-9 rounded-lg object-cover shrink-0"
-                                    >
-                                    <div class="min-w-0">
-                                        <p class="text-[11px] font-bold text-white truncate">Catálogo</p>
-                                        <p class="text-[10px] text-slate-300 truncate">Diseño 2</p>
-                                    </div>
-                                </button>
+                                <ul class="space-y-1.5 text-xs text-slate-100">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00D65B] font-black">✓</span>
+                                        <span><strong>1 placa con chip NFC + código QR</strong> en el color y tamaño que elijas.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00D65B] font-black">✓</span>
+                                        <span><strong>Argolla metálica</strong> resistente para collar o arnés.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00D65B] font-black">✓</span>
+                                        <span><strong>Perfil digital Conecta Plus Mascotas</strong> editable cuando quieras.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00D65B] font-black">✓</span>
+                                        <span><strong>1 año de Protección incluido</strong> desde el día que activas tu placa (renovación opcional después del año por <strong>$25.000/año</strong>).</span>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Propuesta de Valor + 6 Cuadros Ordenados -->
+                    <!-- Columna Derecha: Narrativa + GPS Now + Pasos de Funcionamiento -->
                     <div class="lg:col-span-7 space-y-5">
                         <div class="space-y-2.5">
                             <h4 class="text-xl sm:text-2xl font-black leading-snug text-white">
-                                Mucho más que una página: <span class="text-[#00D65B]">la sucursal digital completa de tu negocio</span>
+                                La forma más fácil de identificar a tu perro o gato y <span class="text-cyan-300">ayudar a que vuelva a casa</span>
                             </h4>
                             <p class="text-sm text-slate-200 leading-relaxed">
-                                Creamos tu propio <strong class="text-white">Sitio Web App inteligente</strong> conectado con tu <strong class="text-[#00D65B]">Tarjeta Inteligente física (NFC + QR)</strong>. Tus clientes ven tu catálogo, arman su pedido, te ubican en el mapa y llegan directo a tu WhatsApp — <strong class="text-white">sin pagar comisiones por venta a plataformas externas</strong>.
+                                Si tu mascota se pierde, quien la encuentre solo tiene que <strong class="text-white">acercar su teléfono al chip NFC o escanear el código QR</strong> de la placa con la cámara. Verá al instante el perfil digital de tu mascota y podrá contactarte de inmediato — <strong class="text-[#00D65B]">sin descargar apps y sin mensualidades</strong>.
                             </p>
                         </div>
 
-                        <!-- Cuadrícula limpia de 6 beneficios (2 columnas x 3 filas) -->
+                        <!-- Cuadrícula de Beneficios Clave y Acompañamiento -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
-                                <span class="block text-xs font-black text-[#00D65B]">01 · Tu Negocio Abierto 24/7 (Tipo App)</span>
-                                <p class="text-xs text-slate-100 leading-relaxed">Tus clientes la instalan directo en la pantalla de su celular con tu logo, sin ocupar memoria ni depender de tiendas de apps.</p>
+                            <div class="bg-[#0B2944] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-cyan-300">01 · Escaneo Instantáneo NFC + QR</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Funciona en cualquier celular Android o iPhone con solo acercarlo o abrir la cámara, sin instalar aplicaciones.</p>
                             </div>
 
-                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
-                                <span class="block text-xs font-black text-[#38BDF8]">02 · Tarjeta Inteligente Física (NFC + QR)</span>
-                                <p class="text-xs text-slate-100 leading-relaxed">Acércala a cualquier teléfono o deja que escaneen el QR en tu mostrador o domicilio para abrir tu vitrina en un segundo.</p>
+                            <div class="bg-[#0B2944] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#00D65B]">02 · GPS Now · Alerta por WhatsApp</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Cuando alguien reporta a tu mascota como encontrada, recibes un WhatsApp con la ubicación del reporte para ir por ella.</p>
                             </div>
 
-                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
-                                <span class="block text-xs font-black text-[#00D65B]">03 · Carrito y Pedidos Listos a WhatsApp</span>
-                                <p class="text-xs text-slate-100 leading-relaxed">El cliente elige productos, cantidades, domicilio o recogida y método de pago; tú recibes el pedido ordenado y sin intermediarios.</p>
+                            <div class="bg-[#0B2944] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-cyan-300">03 · Perfil Digital Siempre Activo</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Actualiza foto, nombre, teléfonos de contacto o cuidados especiales cuando quieras; la placa y el perfil funcionan siempre.</p>
                             </div>
 
-                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
-                                <span class="block text-xs font-black text-[#38BDF8]">04 · Todos tus Canales en un Solo Enlace</span>
-                                <p class="text-xs text-slate-100 leading-relaxed">Integra menú o catálogo, fotos reales, horarios, ubicación en Google Maps, redes sociales y botón para guardar tu contacto.</p>
-                            </div>
-
-                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
-                                <span class="block text-xs font-black text-[#00D65B]">05 · Cero Comisiones por cada Venta</span>
-                                <p class="text-xs text-slate-100 leading-relaxed">El 100% de cada pedido es para tu negocio y el cliente habla directo contigo, fidelizando tu propia base de compradores.</p>
-                            </div>
-
-                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
-                                <span class="block text-xs font-black text-[#38BDF8]">06 · Vitrina Activa en Conecta+</span>
-                                <p class="text-xs text-slate-100 leading-relaxed">Tu marca aparece en nuestro portal ciudadano junto a los negocios líderes de la región para atraer nuevos clientes cada día.</p>
+                            <div class="bg-[#0B2944] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#00D65B]">04 · Acompañamiento en Búsqueda</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Si tu mascota se extravía, nuestro equipo te guía paso a paso durante la búsqueda para agilizar su regreso a casa.</p>
                             </div>
                         </div>
 
-                        <!-- Franja de cierre persuasivo para el comerciante -->
-                        <div class="bg-[#040D21] border border-[#00D65B]/35 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-0.5">
-                                <p class="text-xs font-extrabold text-white">
-                                    Ideal para restaurantes, comidas rápidas, tiendas, fincas, servicios y emprendedores
-                                </p>
-                                <p class="text-[11px] text-slate-200">
-                                    Incluye diseño personalizado con tu marca, publicación en <strong class="text-[#00D65B]">soyconectaplus.com</strong> y acompañamiento continuo.
-                                </p>
+                        <!-- Bloque: ¿Cómo funciona? (4 pasos) -->
+                        <div class="bg-[#041220] border border-cyan-400/30 rounded-2xl p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+                                    ¿Cómo funciona en 4 pasos?
+                                </span>
+                                <span class="text-[11px] font-bold text-[#00D65B]">
+                                    1er año incluido · Renovación $25.000/año
+                                </span>
                             </div>
-                            <a
-                                href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20cotizar%20el%20Sitio%20Web%20App%20%2B%20Tarjeta%20Inteligente%20para%20mi%20negocio."
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-track-product="Cotizar Sitios Web Apps"
-                                class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#00D65B] text-[#040D21] font-extrabold text-xs whitespace-nowrap transition text-center"
-                            >
-                                Solicitar asesoría
-                            </a>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
+                                <div class="bg-white/5 rounded-xl p-2.5">
+                                    <strong class="text-white">1. Recibes tu placa:</strong> física, ligera y lista para el collar.
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-2.5">
+                                    <strong class="text-white">2. Activas y creas el perfil:</strong> acercas el celular al NFC o escaneas el QR con foto, nombre y contacto.
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-2.5">
+                                    <strong class="text-white">3. La cuelgas del collar:</strong> ese mismo día empieza tu año de Protección.
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-2.5">
+                                    <strong class="text-white">4. Contacto inmediato:</strong> si se pierde, quien la encuentre escanea la placa y te avisa al instante.
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -780,7 +763,7 @@
         </section>
 
         <!-- PRODUCTO ESTRELLA 2: FIACONTROL -->
-        <section aria-label="Creación propia de Conecta+: FiaControl">
+        <section aria-label="Producto Estrella 2: FiaControl">
             <div class="bg-[#0C1D42] text-white rounded-[2rem] p-6 sm:p-10 border border-amber-400/35 relative overflow-hidden shadow-2xl">
                 <!-- Capa ambiental limitada exclusivamente a la franja superior -->
                 <div class="pointer-events-none absolute top-0 left-0 right-0 h-44 overflow-hidden" aria-hidden="true">
@@ -950,6 +933,201 @@
             </div>
         </section>
 
+        <!-- PRODUCTO ESTRELLA 3: SITIOS WEB INTELIGENTES + TARJETA INTELIGENTE -->
+        <section id="servicios" aria-label="Producto Estrella 3: Sitios Web y Tarjeta Inteligente">
+            <div class="bg-[#061536] text-white rounded-[2rem] p-6 sm:p-10 border border-[#00D65B]/35 relative overflow-hidden shadow-2xl">
+                <!-- Capa ambiental limitada exclusivamente a la franja superior -->
+                <div class="pointer-events-none absolute top-0 left-0 right-0 h-44 overflow-hidden" aria-hidden="true">
+                    <img
+                        src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
+                        alt=""
+                        class="absolute -top-6 -right-4 w-72 sm:w-96 h-auto object-cover opacity-[0.22] rotate-6 scale-110"
+                    >
+                    <img
+                        src="https://i.postimg.cc/5yGc6Wty/Whats-App-Image-2026-08-06-at-8-05-41-PM-(5).jpg"
+                        alt=""
+                        class="absolute -top-10 left-1/3 w-64 sm:w-80 h-auto object-cover opacity-[0.16] -rotate-6 scale-105 hidden sm:block"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#061536]/40 via-[#061536]/80 to-[#061536]"></div>
+                </div>
+
+                <!-- Encabezado Editorial -->
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-7 border-b border-white/15">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#040D21] p-2.5 border border-[#00D65B]/50 shadow-lg shadow-[#00D65B]/10 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="webStarGrad" x1="35" y1="20" x2="75" y2="100" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0052FF"/>
+                                        <stop offset="55%" stop-color="#0095D9"/>
+                                        <stop offset="100%" stop-color="#00D65B"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="14" y="24" width="7" height="7" rx="1" fill="#0052FF"/>
+                                <rect x="26" y="22" width="8" height="8" rx="1" fill="#0052FF"/>
+                                <rect x="20" y="36" width="8" height="8" rx="1" fill="#0052FF"/>
+                                <rect x="14" y="48" width="7" height="7" rx="1" fill="#0052FF"/>
+                                <rect x="24" y="54" width="8" height="8" rx="1" fill="#0066FF"/>
+                                <path d="M84 37C77.5 30 68.5 26 58.5 26C39.5 26 25 41 25 60C25 79 39.5 94 58.5 94C68.5 94 77.5 90 84 83L73 72C69.2 76.2 64.2 78.5 58.5 78.5C48 78.5 40.5 70.5 40.5 60C40.5 49.5 48 41.5 58.5 41.5C64.2 41.5 69.2 43.8 73 48L84 37Z" fill="url(#webStarGrad)"/>
+                                <path d="M87 43H97V55H109V65H97V77H87V65H75V55H87V43Z" fill="#00D65B"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#00D65B]/20 border border-[#00D65B]/40 text-[#00D65B] text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                                <span>★ Producto Estrella 03</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+                                Sitios Web Apps <span class="text-[#00D65B] font-bold">+ Tarjeta Inteligente</span>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a
+                            href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20crear%20el%20Sitio%20Web%20App%20%2B%20Tarjeta%20Inteligente%20para%20mi%20negocio."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-track-product="Sitios Web Apps + Tarjeta NFC"
+                            class="px-5 py-2.5 rounded-xl bg-[#00D65B] hover:bg-[#00e863] text-[#040D21] font-extrabold text-xs shadow-md shadow-[#00D65B]/20 transition"
+                        >
+                            Quiero el mío →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cuerpo Espaciado: Escaparate Visual + 6 Beneficios Ordenados -->
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-7">
+                    <!-- Columna Izquierda: Visor de Imágenes -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-[360px] bg-[#040D21] rounded-[2rem] p-3 border border-white/15 shadow-2xl space-y-3">
+                            <div class="relative rounded-2xl overflow-hidden bg-[#06132E] border border-white/10">
+                                <img
+                                    id="webShowcaseImg"
+                                    src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
+                                    alt="Ejemplo Sitio Web + Tarjeta Inteligente"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/400x520/040D21/00D65B?text=Conecta%2B+Web';"
+                                    class="w-full max-h-[460px] object-contain mx-auto block transition-all duration-300"
+                                >
+                            </div>
+
+                            <div class="px-1 text-center">
+                                <p id="webShowcaseTag" class="text-[10px] font-extrabold uppercase tracking-widest text-[#00D65B]">
+                                    Ejemplo 01 · Restaurantes y Comidas
+                                </p>
+                                <p id="webShowcaseCaption" class="text-xs font-semibold text-slate-200 mt-0.5">
+                                    Carta interactiva, carrito y pedidos directos a WhatsApp
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <button
+                                    type="button"
+                                    data-web-src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
+                                    data-web-tag="Ejemplo 01 · Restaurantes y Comidas"
+                                    data-web-caption="Carta interactiva, carrito y pedidos directos a WhatsApp"
+                                    class="web-thumb-btn flex items-center gap-2 p-2 rounded-xl bg-white/10 border-2 border-[#00D65B] text-left transition cursor-pointer"
+                                >
+                                    <img
+                                        src="https://i.postimg.cc/fySmQYSR/Whats-App-Image-2026-08-06-at-8-05-41-PM-(2).jpg"
+                                        alt="Diseño 1 Web Conecta+"
+                                        class="w-9 h-9 rounded-lg object-cover shrink-0"
+                                    >
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] font-bold text-white truncate">Menú App</p>
+                                        <p class="text-[10px] text-[#00D65B] truncate">Diseño 1</p>
+                                    </div>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-web-src="https://i.postimg.cc/5yGc6Wty/Whats-App-Image-2026-08-06-at-8-05-41-PM-(5).jpg"
+                                    data-web-tag="Ejemplo 02 · Empresas y Campo"
+                                    data-web-caption="Sitio web inteligente 24/7 + Tarjeta NFC y QR"
+                                    class="web-thumb-btn flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-transparent text-left transition cursor-pointer"
+                                >
+                                    <img
+                                        src="https://i.postimg.cc/5yGc6Wty/Whats-App-Image-2026-08-06-at-8-05-41-PM-(5).jpg"
+                                        alt="Diseño 2 Web Conecta+"
+                                        class="w-9 h-9 rounded-lg object-cover shrink-0"
+                                    >
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] font-bold text-white truncate">Catálogo</p>
+                                        <p class="text-[10px] text-slate-300 truncate">Diseño 2</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Propuesta de Valor + 6 Cuadros Ordenados -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="space-y-2.5">
+                            <h4 class="text-xl sm:text-2xl font-black leading-snug text-white">
+                                Mucho más que una página: <span class="text-[#00D65B]">la sucursal digital completa de tu negocio</span>
+                            </h4>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                Creamos tu propio <strong class="text-white">Sitio Web App inteligente</strong> conectado con tu <strong class="text-[#00D65B]">Tarjeta Inteligente física (NFC + QR)</strong>. Tus clientes ven tu catálogo, arman su pedido, te ubican en el mapa y llegan directo a tu WhatsApp — <strong class="text-white">sin pagar comisiones por venta a plataformas externas</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Cuadrícula limpia de 6 beneficios (2 columnas x 3 filas) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#00D65B]">01 · Tu Negocio Abierto 24/7 (Tipo App)</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Tus clientes la instalan directo en la pantalla de su celular con tu logo, sin ocupar memoria ni depender de tiendas de apps.</p>
+                            </div>
+
+                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#38BDF8]">02 · Tarjeta Inteligente Física (NFC + QR)</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Acércala a cualquier teléfono o deja que escaneen el QR en tu mostrador o domicilio para abrir tu vitrina en un segundo.</p>
+                            </div>
+
+                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#00D65B]">03 · Carrito y Pedidos Listos a WhatsApp</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">El cliente elige productos, cantidades, domicilio o recogida y método de pago; tú recibes el pedido ordenado y sin intermediarios.</p>
+                            </div>
+
+                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#38BDF8]">04 · Todos tus Canales en un Solo Enlace</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Integra menú o catálogo, fotos reales, horarios, ubicación en Google Maps, redes sociales y botón para guardar tu contacto.</p>
+                            </div>
+
+                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#00D65B]">05 · Cero Comisiones por cada Venta</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">El 100% de cada pedido es para tu negocio y el cliente habla directo contigo, fidelizando tu propia base de compradores.</p>
+                            </div>
+
+                            <div class="bg-[#0B204D] border border-white/15 rounded-2xl p-4 space-y-1.5">
+                                <span class="block text-xs font-black text-[#38BDF8]">06 · Vitrina Activa en Conecta+</span>
+                                <p class="text-xs text-slate-100 leading-relaxed">Tu marca aparece en nuestro portal ciudadano junto a los negocios líderes de la región para atraer nuevos clientes cada día.</p>
+                            </div>
+                        </div>
+
+                        <!-- Franja de cierre persuasivo para el comerciante -->
+                        <div class="bg-[#040D21] border border-[#00D65B]/35 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                                <p class="text-xs font-extrabold text-white">
+                                    Ideal para restaurantes, comidas rápidas, tiendas, fincas, servicios y emprendedores
+                                </p>
+                                <p class="text-[11px] text-slate-200">
+                                    Incluye diseño personalizado con tu marca, publicación en <strong class="text-[#00D65B]">soyconectaplus.com</strong> y acompañamiento continuo.
+                                </p>
+                            </div>
+                            <a
+                                href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20cotizar%20el%20Sitio%20Web%20App%20%2B%20Tarjeta%20Inteligente%20para%20mi%20negocio."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-product="Cotizar Sitios Web Apps"
+                                class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#00D65B] text-[#040D21] font-extrabold text-xs whitespace-nowrap transition text-center"
+                            >
+                                Solicitar asesoría
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Cierre de Conversión Final -->
         <section class="bg-[#040D21] text-white rounded-3xl p-6 sm:p-7 border border-white/10 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
             <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-[#0052FF]/20 to-transparent"></div>
@@ -959,21 +1137,54 @@
                     Escríbenos ahora y lleva tu negocio al siguiente nivel
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-300 max-w-lg">
-                    Sitios Web Apps + Tarjeta Inteligente o FiaControl · WhatsApp <strong class="text-white">312 574 9480</strong> · <span class="text-[#00D65B] font-semibold">@conectamas.digital</span>
+                    Conecta Plus Mascotas, FiaControl o Sitios Web Apps + Tarjeta Inteligente · WhatsApp <strong class="text-white">312 574 9480</strong> · <span class="text-[#00D65B] font-semibold">@conectamas.digital</span>
                 </p>
             </div>
-            <a
-                href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20asesor%C3%ADa%20para%20conectar%20mi%20negocio."
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-product="Contacto Final WhatsApp"
-                class="relative z-10 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#0052FF] to-[#00D65B] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-lg transition"
-            >
-                Escríbenos al 312 574 9480 →
-            </a>
+            <div class="relative z-10 flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                <button
+                    type="button"
+                    data-share-trigger
+                    class="px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+                >
+                    <svg class="w-4 h-4 text-[#00D65B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+                    </svg>
+                    <span>Compartir</span>
+                </button>
+                <a
+                    href="https://wa.me/573125749480?text=%C2%A1Hola%20Conecta%2B!%20Quiero%20asesor%C3%ADa%20sobre%20sus%20productos."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-product="Contacto Final WhatsApp"
+                    class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#0052FF] to-[#00D65B] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-lg transition text-center"
+                >
+                    Escríbenos al 312 574 9480 →
+                </a>
+            </div>
         </section>
 
     </main>
+
+    <!-- Botón Flotante de Compartir Conecta+ -->
+    <button
+        type="button"
+        id="floatingShareBtn"
+        data-share-trigger
+        aria-label="Compartir página Conecta+"
+        title="Compartir Conecta+"
+        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#040D21] hover:bg-[#0052FF] text-white border border-[#00D65B]/50 shadow-2xl shadow-[#040D21]/40 text-xs font-extrabold transition transform hover:scale-105 active:scale-95 cursor-pointer"
+    >
+        <svg class="w-4 h-4 text-[#00D65B]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+        </svg>
+        <span>Compartir</span>
+    </button>
 
     <!-- Pie de Página Minimalista con Contador de Visitas -->
     <footer class="border-t border-slate-200 bg-white">
@@ -987,6 +1198,9 @@
                 </span>
             </div>
             <div class="flex items-center gap-4">
+                <button type="button" data-share-trigger class="font-bold text-[#040D21] hover:text-[#0052FF] hover:underline cursor-pointer">
+                    Compartir página
+                </button>
                 <button type="button" id="footerInstallBtn" class="font-bold text-[#0052FF] hover:underline cursor-pointer">
                     Instalar App en tu celular
                 </button>
@@ -1253,6 +1467,15 @@
                     ctaText: 'Ver FiaControl →',
                     ctaHref: '#productos-estrella',
                     ctaStyle: 'bg-amber-400 hover:bg-amber-300 text-[#040D21] shadow-amber-400/20'
+                },
+                {
+                    badge: 'Para tu Perro o Gato',
+                    badgeStyle: 'bg-cyan-400/20 border-cyan-400/40 text-cyan-300',
+                    title: 'Protege a tu mascota con Placa Inteligente NFC + QR',
+                    desc: 'Incluye 1 año de Protección, perfil digital sin apps y alerta GPS Now por WhatsApp si alguien la encuentra.',
+                    ctaText: 'Ver Mascotas →',
+                    ctaHref: '#conecta-mascotas',
+                    ctaStyle: 'bg-cyan-400 hover:bg-cyan-300 text-[#040D21] shadow-cyan-400/20'
                 }
             ];
 
@@ -1393,8 +1616,9 @@
             const sharePortalBtn = document.getElementById('sharePortalBtn');
             const copyToast = document.getElementById('copyToast');
 
-            sharePortalBtn?.addEventListener('click', () => {
+            function triggerPortalShare() {
                 const url = 'https://soyconectaplus.com';
+                trackGA('compartir_portal');
                 if (navigator.share) {
                     navigator.share({
                         title: 'Conecta+ | Conectamos tu negocio con el mundo',
@@ -1414,6 +1638,11 @@
                         setTimeout(() => copyToast.classList.add('opacity-0'), 2200);
                     }
                 }
+            }
+
+            sharePortalBtn?.addEventListener('click', triggerPortalShare);
+            document.querySelectorAll('[data-share-trigger]').forEach((btn) => {
+                btn.addEventListener('click', triggerPortalShare);
             });
 
             // Contador de visitas en tiempo real con respaldo local
