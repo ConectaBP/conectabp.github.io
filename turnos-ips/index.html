@@ -1842,7 +1842,7 @@
           }
         });
 
-        const qTurnos = query(collection(db, "ips_turnos"), where("fecha", "==", fechaHoy));
+        const qTurnos = query(collection(db, "ips_turnos"));
         onSnapshot(
           qTurnos,
           (snapshot) => {
