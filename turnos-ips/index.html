@@ -1641,8 +1641,8 @@
 
     function renderOperador() {
       const lista = document.getElementById("operador-lista");
-      let activos = turnosHoy.filter(t => t.estado === "llamando" || t.estado === "esperando");
-      const enEspera = turnosHoy.filter(t => t.estado === "esperando");
+      let activos = turnosHoy.filter(t => (t.estado === "llamando" || t.estado === "esperando") && (!t.fecha || t.fecha === fechaHoy));
+      const enEspera = activos.filter(t => t.estado === "esperando");
 
       if (filtroBusquedaTarjeta) {
         activos = activos.filter(t =>
