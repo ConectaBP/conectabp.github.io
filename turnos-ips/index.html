@@ -1801,7 +1801,7 @@
       renderSala();
     }
 
-    // Inicialización de datos (Firebase real o Vista Previa Local)
+    // Inicializar Firebase o modo local
     if (USAR_FIREBASE_REAL) {
       try {
         const app = initializeApp(firebaseConfig);
@@ -1813,19 +1813,39 @@
             document.getElementById("op-user-badge").textContent = `Operador: ${user.email}`;
             document.getElementById("op-lock").classList.add("hidden");
             document.getElementById("op-panel").classList.remove("hidden");
+          } else {
+            document.getElementById("op-panel").classList.add("hidden");
+            document.getElementById("op-lock").classList.remove("hidden");
           }
         });
 
-        const qTurnos = query(collection(db, "ips_turnos"), where("fecha", "==", fechaHoy), orderBy("timestamp", "asc"));
+        const qTurnos = query(collection(db, "ips_turnos"), where("fecha", "==", fechaHoy));
         onSnapshot(
           qTurnos,
           (snapshot) => {
-            turnosHoy = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            turnosHoy = snapshot.docs
+              .map(d => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+            // Si la página se abrió desde una tarjeta NFC (?ver=OC-001), enlaza el turno apenas llegan los datos
+            const params = new URLSearchParams(window.location.search);
+            const verCodigo = params.get("ver");
+            if (verCodigo && !turnoActivoId) {
+              const encontrado = turnosHoy.find(t =>
+                t.codigo.toUpperCase() === verCodigo.toUpperCase() ||
+                (t.origen && t.origen.toUpperCase().includes(verCodigo.toUpperCase()))
+              );
+              if (encontrado) {
+                turnoActivoId = encontrado.id;
+                localStorage.setItem(ACTIVO_KEY, encontrado.id);
+              }
+            }
+
             renderTodo();
           },
           (error) => {
             console.warn("Firestore listener error:", error);
-            mostrarToast("Permisos de Firestore bloqueados. Revisa la pestaña 'Reglas' en Firebase.", "warning");
+            mostrarToast("Error al leer turnos en Firestore: " + (error.message || error.code), "warning");
           }
         );
       } catch (e) {
