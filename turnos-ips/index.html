@@ -453,6 +453,47 @@
         </div>
       </section>
 
+      <!-- ========================================================= -->
+      <!-- VISTA 3: PANTALLA SALA DE ESPERA (MULTI-CONSULTORIO)      -->
+      <!-- ========================================================= -->
+      <section id="view-sala" class="view hidden space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-700 space-y-5">
+          <!-- Encabezado de la pantalla TV -->
+          <div class="flex items-center justify-between gap-2 flex-wrap border-b border-slate-800 pb-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                Llamados en Tiempo Real
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Pantalla Sala de Espera</h2>
+            </div>
+            <span id="tv-contador-activos" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
+              0 en llamado • 0 en espera
+            </span>
+          </div>
+
+          <!-- Grid de múltiples llamados simultáneos (por consultorio) -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+              🚨 Llamados a Consultorio Ahora
+            </h3>
+            <div id="tv-llamados-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <p class="text-sm text-slate-400 col-span-full py-6 text-center bg-slate-800/50 rounded-xl border border-slate-800">
+                En espera del próximo llamado...
+              </p>
+            </div>
+          </div>
+
+          <!-- Lista compacta de pacientes esperando su siguiente examen -->
+          <div class="pt-2 border-t border-slate-800 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+              ⏳ En Sala de Espera (Próximos)
+            </h3>
+            <div id="tv-proximos" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+      </section>
+
       <footer class="text-center text-xs text-slate-500 mt-6">
         Sistema protegido y licenciado por <strong class="text-slate-700">Conecta Plus</strong> • soyconectaplus.com
       </footer>
@@ -1822,48 +1863,76 @@
     }
 
     function renderSala() {
-      const elTurnoActual = document.getElementById("tv-turno-actual");
-      const elPacienteActual = document.getElementById("tv-paciente-actual");
+      const elLlamadosGrid = document.getElementById("tv-llamados-grid");
       const elProximos = document.getElementById("tv-proximos");
-      const elCupos = document.getElementById("tv-cupos");
+      const elContador = document.getElementById("tv-contador-activos");
 
-      if (!elTurnoActual || !elPacienteActual || !elProximos || !elCupos) return;
+      if (!elLlamadosGrid || !elProximos || !elContador) return;
 
-      const llamando = turnosHoy.find(t => t.estado === "llamando");
-      const destinoSala = llamando && llamando.estacionActual
-        ? `${llamando.estacionActual.nombre} (${llamando.estacionActual.consultorio})`
-        : (llamando ? llamando.servicioNombre : "");
+      const turnosDelDia = turnosHoy.filter(t => !t.fecha || t.fecha === fechaHoy);
 
-      elTurnoActual.textContent = llamando ? llamando.codigo : "---";
-      elPacienteActual.textContent = llamando
-        ? `${llamando.nombre} → ${destinoSala}`
-        : "En espera de próximo llamado";
+      // Todos los pacientes que están siendo llamados en este momento (en diferentes consultorios)
+      const llamando = turnosDelDia
+        .filter(t => t.estado === "llamando")
+        .sort((a, b) => (b.llamadoTimestamp || 0) - (a.llamadoTimestamp || 0));
 
-      const proximos = turnosHoy.filter(t => t.estado === "esperando").slice(0, 4);
-      elProximos.innerHTML = proximos.length
-        ? proximos.map((t, i) => `
-            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800 border ${i < UMBRAL_ALERTA_TURNOS ? "border-amber-500/60" : "border-slate-700"}">
-              <div>
-                <span class="font-extrabold text-amber-300 mr-2">${t.codigo}</span>
-                <span class="text-sm font-medium">${t.nombre}</span>
-              </div>
-              <span class="text-xs font-semibold text-sky-300">${t.servicioNombre}</span>
-            </div>
-          `).join("")
-        : `<p class="text-xs text-slate-400">Sin turnos pendientes en fila.</p>`;
+      const enEspera = turnosDelDia.filter(t => t.estado === "esperando");
 
-      elCupos.innerHTML = SERVICIOS_BASE.map((srv) => {
-        const emitidos = turnosHoy.filter(t => t.servicio === srv.id).length;
-        const libres = Math.max(0, srv.max - emitidos);
-        return `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-            <span class="text-xs font-semibold">${srv.nombre}</span>
-            <span class="text-xs font-bold ${libres > 0 ? "text-emerald-400" : "text-red-400"}">
-              ${libres} libres
-            </span>
+      elContador.textContent = `${llamando.length} en llamado • ${enEspera.length} en espera`;
+
+      if (llamando.length === 0) {
+        elLlamadosGrid.innerHTML = `
+          <div class="col-span-full py-8 text-center bg-slate-800/50 rounded-xl border border-slate-800">
+            <p class="text-sm font-semibold text-slate-300">En espera del próximo llamado...</p>
+            <p class="text-xs text-slate-500 mt-1">Cuando un consultorio llame a un paciente, aparecerá aquí en grande.</p>
           </div>
         `;
-      }).join("");
+      } else {
+        elLlamadosGrid.innerHTML = llamando.map((t, idx) => {
+          const esMasReciente = idx === 0;
+          const examen = t.estacionActual ? t.estacionActual.nombre : t.servicioNombre;
+          const consultorio = t.estacionActual ? t.estacionActual.consultorio : "Ventanilla";
+          const estiloCard = esMasReciente
+            ? "bg-red-600 border-red-300 shadow-lg ring-2 ring-red-400/60"
+            : "bg-slate-800 border-emerald-500/70";
+
+          return `
+            <div class="p-4 rounded-2xl border-2 ${estiloCard} flex items-center justify-between gap-3 transition-all">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl sm:text-3xl font-black tracking-tight text-white">${t.codigo}</span>
+                  ${esMasReciente ? `<span class="px-2 py-0.5 rounded-full bg-white text-red-700 text-[10px] font-black uppercase animate-pulse">¡Ahora!</span>` : ""}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-white/95 truncate mt-0.5">${t.nombre}</p>
+                <p class="text-xs font-medium ${esMasReciente ? "text-red-100" : "text-slate-300"} truncate">${examen}</p>
+              </div>
+              <div class="text-right shrink-0 ${esMasReciente ? "bg-white/15 border-white/30" : "bg-emerald-500/15 border-emerald-400/40"} border rounded-xl px-3 py-2">
+                <span class="block text-[10px] uppercase font-bold ${esMasReciente ? "text-red-100" : "text-emerald-300"}">Pasa a</span>
+                <strong class="text-base sm:text-lg font-black text-white">${consultorio}</strong>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const proximos = enEspera.slice(0, 8);
+      elProximos.innerHTML = proximos.length
+        ? proximos.map((t, i) => {
+            const totalEx = Array.isArray(t.checklist) ? t.checklist.length : 0;
+            const compEx = Array.isArray(t.checklist) ? t.checklist.filter(x => x.estado === "completado").length : 0;
+            return `
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/90 border ${i < UMBRAL_ALERTA_TURNOS ? "border-amber-500/60" : "border-slate-700"}">
+                <div class="min-w-0 pr-2">
+                  <span class="font-extrabold text-amber-300 mr-1.5">${t.codigo}</span>
+                  <span class="text-xs sm:text-sm font-medium text-white truncate">${t.nombre}</span>
+                </div>
+                <span class="text-[11px] font-bold text-sky-300 shrink-0">
+                  ${totalEx > 0 ? `${compEx}/${totalEx} ex.` : "En espera"}
+                </span>
+              </div>
+            `;
+          }).join("")
+        : `<p class="text-xs text-slate-400 col-span-full py-2">Sin turnos pendientes en sala de espera.</p>`;
     }
 
     function renderTodo() {
