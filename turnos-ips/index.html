@@ -107,10 +107,6 @@
                 Ver mi Ruta
               </button>
             </div>
-            <button type="button" id="btn-simular-nfc"
-              class="w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">
-              📡 Simular toque de tarjeta NFC (Ver OC-001)
-            </button>
           </div>
         </div>
 
@@ -282,15 +278,15 @@
                 📋 Copiar enlace de mi checklist
               </button>
             </div>
-
-            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button type="button" id="btn-simular-avance"
-                class="py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition">
-                ⚡ Simular avance de fila (Demo)
+            <!-- Botones de alertas sonoras y copia de enlace -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" id="btn-test-alerta"
+                class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                🔊 Activar alertas sonoras
               </button>
-              <button type="button" id="btn-nuevo-paciente"
-                class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                Salir de este turno (Demo)
+              <button type="button" id="btn-compartir-familiar"
+                class="py-3 px-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
+                📋 Copiar enlace de mi checklist
               </button>
             </div>
           </div>
@@ -457,7 +453,7 @@
       <!-- VISTA 3: PANTALLA SALA DE ESPERA (MULTI-CONSULTORIO)      -->
       <!-- ========================================================= -->
       <section id="view-sala" class="view hidden space-y-4">
-        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-700 space-y-5">
+        <div id="tv-panel-wrapper" class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-700 space-y-5">
           <!-- Encabezado de la pantalla TV -->
           <div class="flex items-center justify-between gap-2 flex-wrap border-b border-slate-800 pb-3">
             <div>
@@ -472,9 +468,26 @@
                 class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">
                 🔊 Activar / Probar sonido
               </button>
+              <button type="button" id="btn-fullscreen-tv"
+                class="px-3 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition">
+                ⛶ Pantalla completa
+              </button>
               <span id="tv-contador-activos" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
                 0 en llamado • 0 en espera
               </span>
+            </div>
+          </div>
+
+          <!-- Grid de múltiples llamados simultáneos (por consultorio) -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+              🚨 Llamados a Consultorio Ahora
+            </h3>
+            <div id="tv-llamados-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="col-span-full py-8 text-center bg-slate-800/50 rounded-xl border border-slate-800">
+                <p class="text-sm font-semibold text-slate-300">En espera del próximo llamado...</p>
+                <p class="text-xs text-slate-500 mt-1">Cuando un consultorio llame a un paciente, aparecerá aquí en grande.</p>
+              </div>
             </div>
           </div>
 
@@ -1330,19 +1343,6 @@
       renderTicketPaciente();
     });
 
-    document.getElementById("btn-simular-nfc").addEventListener("click", () => {
-      const demo = resolverTurnoPorCodigo("OC-001") || turnosHoy[0];
-      if (!demo) {
-        mostrarToast("No hay turnos de ejemplo cargados.", "warning");
-        return;
-      }
-      turnoActivoId = demo.id;
-      localStorage.setItem(ACTIVO_KEY, demo.id);
-      limpiarUrlAEstadoSeguro(demo.codigo);
-      mostrarToast(`Tarjeta NFC detectada: ${demo.codigo} (${demo.nombre}).`, "success");
-      renderTicketPaciente();
-    });
-
     document.getElementById("btn-probar-bloqueo").addEventListener("click", () => {
       paseNfcValido = false;
       renderTicketPaciente();
@@ -1355,13 +1355,12 @@
 
     document.getElementById("btn-test-alerta").addEventListener("click", () => {
       solicitarPermisoNotificaciones();
-      iniciarAlarmaProlongada(
-        "🚨 ¡PRUEBA DE LLAMADO URGENTE!",
-        "Así sonará, vibrará y mostrará en grande el consultorio cuando te llamen.",
-        true,
-        "Fonoaudiología",
-        "Consultorio 2"
-      );
+      reproducirTimbreSala();
+      const btn = document.getElementById("btn-test-alerta");
+      if (btn) {
+        btn.textContent = "🔔 Alertas sonoras activas";
+      }
+      mostrarToast("Alertas sonoras y vibración activadas para tu turno.", "success");
     });
 
     document.getElementById("btn-compartir-familiar").addEventListener("click", () => {
@@ -1375,23 +1374,6 @@
       document.execCommand("copy");
       tempInput.remove();
       mostrarToast(`Enlace de seguimiento ${miTurno.codigo} copiado (solo lectura, no permite sacar turnos).`, "success");
-    });
-
-    document.getElementById("btn-simular-avance").addEventListener("click", async () => {
-      const llamando = turnosHoy.find(t => t.estado === "llamando");
-      const siguientes = turnosHoy.filter(t => t.estado === "esperando");
-      if (llamando) await actualizarEstadoTurno(llamando.id, "atendido");
-      if (siguientes.length > 0) await actualizarEstadoTurno(siguientes[0].id, "llamando");
-    });
-
-    document.getElementById("btn-nuevo-paciente").addEventListener("click", () => {
-      detenerAlarmaProlongada();
-      turnoActivoId = null;
-      ultimoNivelAlertaDisparado = null;
-      paseNfcValido = false;
-      localStorage.removeItem(ACTIVO_KEY);
-      limpiarUrlAEstadoSeguro(null);
-      renderTodo();
     });
 
     // =========================================================================
@@ -1916,159 +1898,59 @@
       mostrarToast("Audio de Pantalla Sala activado.", "success");
     });
 
-    function renderSala() {
-      const elLlamadosGrid = document.getElementById("tv-llamados-grid");
-      const elProximos = document.getElementById("tv-proximos");
-      const elContador = document.getElementById("tv-contador-activos");
+    // Modo pantalla completa (TV / Monitor) ocultando encabezado, menú y pie de página
+    let tvFullscreenActivo = false;
+    function actualizarModoFullscreenTV(activo) {
+      tvFullscreenActivo = activo;
+      const header = document.querySelector("header");
+      const nav = document.querySelector("nav");
+      const footer = document.querySelector("footer");
+      const main = document.querySelector("main");
+      const panel = document.getElementById("tv-panel-wrapper");
+      const btn = document.getElementById("btn-fullscreen-tv");
 
-      if (!elLlamadosGrid || !elProximos || !elContador) return;
-
-      const turnosDelDia = turnosHoy.filter(t => !t.fecha || t.fecha === fechaHoy);
-
-      // Solo mostrar en TV los llamados activos cuyo paciente aún NO ha validado la tarjeta en consultorio
-      const llamando = turnosDelDia
-        .filter(t => t.estado === "llamando" && !t.enConsultorio)
-        .sort((a, b) => (b.llamadoTimestamp || 0) - (a.llamadoTimestamp || 0));
-
-      // Reproducir timbre en la TV cada vez que llega un nuevo llamado o re-llamado
-      if (llamando.length > 0) {
-        const tsReciente = llamando[0].llamadoTimestamp || 0;
-        if (tsReciente > ultimoTimestampTV) {
-          if (ultimoTimestampTV !== 0) {
-            reproducirTimbreSala();
-          }
-          ultimoTimestampTV = tsReciente;
-        }
-      }
-
-      const enEspera = turnosDelDia.filter(t => t.estado === "esperando");
-
-      elContador.textContent = `${llamando.length} en llamado • ${enEspera.length} en espera`;
-
-      if (llamando.length === 0) {
-        elLlamadosGrid.innerHTML = `
-          <div class="col-span-full py-8 text-center bg-slate-800/50 rounded-xl border border-slate-800">
-            <p class="text-sm font-semibold text-slate-300">En espera del próximo llamado...</p>
-            <p class="text-xs text-slate-500 mt-1">Cuando un consultorio llame a un paciente, aparecerá aquí en grande.</p>
-          </div>
-        `;
+      if (activo) {
+        header?.classList.add("hidden");
+        nav?.classList.add("hidden");
+        footer?.classList.add("hidden");
+        main?.classList.remove("max-w-2xl", "px-4", "pt-5");
+        main?.classList.add("max-w-none", "px-0", "pt-0");
+        panel?.classList.remove("rounded-2xl", "border", "border-slate-700");
+        panel?.classList.add("min-h-screen", "rounded-none", "border-0", "p-6", "sm:p-8");
+        if (btn) btn.textContent = "↙ Salir de pantalla completa";
       } else {
-        elLlamadosGrid.innerHTML = llamando.map((t, idx) => {
-          const esMasReciente = idx === 0;
-          const examen = t.estacionActual ? t.estacionActual.nombre : t.servicioNombre;
-          const consultorio = t.estacionActual ? t.estacionActual.consultorio : "Ventanilla";
-          const estiloCard = esMasReciente
-            ? "bg-red-600 border-red-300 shadow-lg ring-2 ring-red-400/60"
-            : "bg-slate-800 border-emerald-500/70";
-
-          return `
-            <div class="p-4 rounded-2xl border-2 ${estiloCard} flex items-center justify-between gap-3 transition-all">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-2xl sm:text-3xl font-black tracking-tight text-white">${t.codigo}</span>
-                  ${esMasReciente ? `<span class="px-2 py-0.5 rounded-full bg-white text-red-700 text-[10px] font-black uppercase animate-pulse">¡Ahora!</span>` : ""}
-                </div>
-                <p class="text-sm sm:text-base font-bold text-white/95 truncate mt-0.5">${t.nombre}</p>
-                <p class="text-xs font-medium ${esMasReciente ? "text-red-100" : "text-slate-300"} truncate">${examen}</p>
-              </div>
-              <div class="text-right shrink-0 ${esMasReciente ? "bg-white/15 border-white/30" : "bg-emerald-500/15 border-emerald-400/40"} border rounded-xl px-3 py-2">
-                <span class="block text-[10px] uppercase font-bold ${esMasReciente ? "text-red-100" : "text-emerald-300"}">Pasa a</span>
-                <strong class="text-base sm:text-lg font-black text-white">${consultorio}</strong>
-              </div>
-            </div>
-          `;
-        }).join("");
+        header?.classList.remove("hidden");
+        nav?.classList.remove("hidden");
+        footer?.classList.remove("hidden");
+        main?.classList.add("max-w-2xl", "px-4", "pt-5");
+        main?.classList.remove("max-w-none", "px-0", "pt-0");
+        panel?.classList.add("rounded-2xl", "border", "border-slate-700");
+        panel?.classList.remove("min-h-screen", "rounded-none", "border-0", "p-6", "sm:p-8");
+        if (btn) btn.textContent = "⛶ Pantalla completa";
       }
-
-      const proximos = enEspera.slice(0, 8);
-      elProximos.innerHTML = proximos.length
-        ? proximos.map((t, i) => {
-            const totalEx = Array.isArray(t.checklist) ? t.checklist.length : 0;
-            const compEx = Array.isArray(t.checklist) ? t.checklist.filter(x => x.estado === "completado").length : 0;
-            return `
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/90 border ${i < UMBRAL_ALERTA_TURNOS ? "border-amber-500/60" : "border-slate-700"}">
-                <div class="min-w-0 pr-2">
-                  <span class="font-extrabold text-amber-300 mr-1.5">${t.codigo}</span>
-                  <span class="text-xs sm:text-sm font-medium text-white truncate">${t.nombre}</span>
-                </div>
-                <span class="text-[11px] font-bold text-sky-300 shrink-0">
-                  ${totalEx > 0 ? `${compEx}/${totalEx} ex.` : "En espera"}
-                </span>
-              </div>
-            `;
-          }).join("")
-        : `<p class="text-xs text-slate-400 col-span-full py-2">Sin turnos pendientes en sala de espera.</p>`;
     }
 
-    function renderTodo() {
-      renderServicios();
-      renderTicketPaciente();
-      renderOperador();
-      renderSala();
-    }
-
-    // Inicializar Firebase o modo local
-    if (USAR_FIREBASE_REAL) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        onAuthStateChanged(auth, (user) => {
-          if (user) {
-            document.getElementById("op-user-badge").textContent = `Operador: ${user.email}`;
-            document.getElementById("op-lock").classList.add("hidden");
-            document.getElementById("op-panel").classList.remove("hidden");
-          } else {
-            document.getElementById("op-panel").classList.add("hidden");
-            document.getElementById("op-lock").classList.remove("hidden");
+    document.getElementById("btn-fullscreen-tv")?.addEventListener("click", async () => {
+      if (!tvFullscreenActivo) {
+        actualizarModoFullscreenTV(true);
+        try {
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
           }
-        });
-
-        const qTurnos = query(collection(db, "ips_turnos"));
-        onSnapshot(
-          qTurnos,
-          (snapshot) => {
-            turnosHoy = snapshot.docs
-              .map(d => ({ id: d.id, ...d.data() }))
-              .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-
-            const params = new URLSearchParams(window.location.search);
-            const verCodigo = params.get("ver");
-            if (verCodigo) {
-              const encontrado = resolverTurnoPorCodigo(verCodigo);
-              if (encontrado) {
-                turnoActivoId = encontrado.id;
-                localStorage.setItem(ACTIVO_KEY, encontrado.id);
-              } else if (turnosHoy.length > 0) {
-                mostrarToast(`No se encontró turno activo para "${verCodigo}".`, "warning");
-              }
-            }
-
-            renderTodo();
-          },
-          (error) => {
-            console.warn("Firestore listener error:", error);
-            mostrarToast("Error al leer turnos en Firestore: " + (error.message || error.code), "warning");
+        } catch (e) {}
+      } else {
+        actualizarModoFullscreenTV(false);
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
           }
-        );
-      } catch (e) {
-        cargarEstadoLocal();
+        } catch (e) {}
       }
-    } else {
-      cargarEstadoLocal();
-      window.addEventListener("storage", () => {
-        cargarEstadoLocal();
-        renderTodo();
-      });
-    }
+    });
 
-    // Arranque seguro
-    renderSelectorExamenesRecepcion();
-    renderTodo();
-    verificarLicenciaCliente().then((autorizado) => {
-      if (autorizado) {
-        evaluarAccesoInicial().then(() => renderTodo());
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && tvFullscreenActivo) {
+        actualizarModoFullscreenTV(false);
       }
     });
   </script>
