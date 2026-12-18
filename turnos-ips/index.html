@@ -808,25 +808,50 @@
 
     function resolverTurnoPorCodigo(verCodigo) {
       if (!verCodigo) return null;
-      const key = verCodigo.toUpperCase();
-      const coincidencias = turnosHoy.filter(t =>
-        t.codigo.toUpperCase() === key ||
+      const key = verCodigo.trim().toUpperCase();
+      const numKeyMatch = key.match(/\d+/);
+      const numKey = numKeyMatch ? parseInt(numKeyMatch[0], 10) : null;
+
+      // 1. Coincidencia exacta por código o texto en origen
+      let coincidencias = turnosHoy.filter(t =>
+        (t.codigo && t.codigo.toUpperCase() === key) ||
         (t.origen && t.origen.toUpperCase().includes(key))
       );
+
+      // 2. Si no hubo coincidencia exacta (ej. tarjeta tiene OC-001 y el nuevo turno es OC-002 con Ficha F-01),
+      //    cruzar por el número de la ficha/tarjeta (001 == F-01 == 1)
+      if (coincidencias.length === 0 && numKey !== null) {
+        coincidencias = turnosHoy.filter(t => {
+          if (!t.origen) return false;
+          const mFicha = t.origen.match(/(?:Ficha|NFC)\s*([A-Za-z\-]*\d+)/i);
+          if (!mFicha) return false;
+          const numFichaMatch = mFicha[1].match(/\d+/);
+          return numFichaMatch && parseInt(numFichaMatch[0], 10) === numKey;
+        });
+      }
+
       let encontrado =
         coincidencias.filter(t => t.estado === "llamando" || t.estado === "esperando").pop() ||
         coincidencias.pop();
 
       if (encontrado && encontrado.estado === "atendido" && encontrado.origen) {
-        const matchFicha = encontrado.origen.match(/(?:Ficha|NFC)\s+([A-Za-z0-9\-]+)/i);
+        const matchFicha = encontrado.origen.match(/(?:Ficha|NFC)\s*([A-Za-z0-9\-]+)/i);
         if (matchFicha && matchFicha[1]) {
           const fichaKey = matchFicha[1].toUpperCase();
+          const numFichaMatch = fichaKey.match(/\d+/);
+          const numFicha = numFichaMatch ? parseInt(numFichaMatch[0], 10) : null;
           const activoPorFicha = turnosHoy
-            .filter(t =>
-              (t.estado === "llamando" || t.estado === "esperando") &&
-              t.origen &&
-              t.origen.toUpperCase().includes(fichaKey)
-            )
+            .filter(t => {
+              if (t.estado !== "llamando" && t.estado !== "esperando") return false;
+              if (!t.origen) return false;
+              if (t.origen.toUpperCase().includes(fichaKey)) return true;
+              if (numFicha !== null) {
+                const m = t.origen.match(/(?:Ficha|NFC)\s*([A-Za-z\-]*\d+)/i);
+                const n = m ? m[1].match(/\d+/) : null;
+                return n && parseInt(n[0], 10) === numFicha;
+              }
+              return false;
+            })
             .pop();
           if (activoPorFicha) {
             encontrado = activoPorFicha;
@@ -1857,6 +1882,8 @@
               if (encontrado) {
                 turnoActivoId = encontrado.id;
                 localStorage.setItem(ACTIVO_KEY, encontrado.id);
+              } else if (turnosHoy.length > 0) {
+                mostrarToast(`No se encontró turno activo para "${verCodigo}".`, "warning");
               }
             }
 
