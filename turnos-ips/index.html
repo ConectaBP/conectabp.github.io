@@ -574,8 +574,8 @@
         </label>
       `).join("");
     }
-
-    const fechaHoy = new Date().toISOString().split("T")[0];
+    const hoyLocal = new Date();
+    const fechaHoy = `${hoyLocal.getFullYear()}-${String(hoyLocal.getMonth() + 1).padStart(2, "0")}-${String(hoyLocal.getDate()).padStart(2, "0")}`;
     const STORAGE_KEY = `ips_turnos_${fechaHoy}`;
     const ACTIVO_KEY = `ips_activo_${fechaHoy}`;
 
