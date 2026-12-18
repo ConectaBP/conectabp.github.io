@@ -467,20 +467,14 @@
               </span>
               <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Pantalla Sala de Espera</h2>
             </div>
-            <span id="tv-contador-activos" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
-              0 en llamado • 0 en espera
-            </span>
-          </div>
-
-          <!-- Grid de múltiples llamados simultáneos (por consultorio) -->
-          <div class="space-y-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
-              🚨 Llamados a Consultorio Ahora
-            </h3>
-            <div id="tv-llamados-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <p class="text-sm text-slate-400 col-span-full py-6 text-center bg-slate-800/50 rounded-xl border border-slate-800">
-                En espera del próximo llamado...
-              </p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="btn-activar-sonido-tv"
+                class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">
+                🔊 Activar / Probar sonido
+              </button>
+              <span id="tv-contador-activos" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
+                0 en llamado • 0 en espera
+              </span>
             </div>
           </div>
 
@@ -1887,18 +1881,20 @@
           audioCtxGlobal.resume();
         }
         const ahora = audioCtxGlobal.currentTime;
-        // Timbre suave tipo "Din-Don" de clínica/aeropuerto
+        // Doble timbre claro y potente tipo "Din-Don" para TV y celulares
         const tonos = [
-          { freq: 659.25, inicio: 0, dur: 0.35 },
-          { freq: 523.25, inicio: 0.32, dur: 0.55 }
+          { freq: 659.25, inicio: 0.0, dur: 0.45 },
+          { freq: 523.25, inicio: 0.38, dur: 0.65 },
+          { freq: 659.25, inicio: 1.05, dur: 0.45 },
+          { freq: 523.25, inicio: 1.43, dur: 0.75 }
         ];
         tonos.forEach((n) => {
           const osc = audioCtxGlobal.createOscillator();
           const gain = audioCtxGlobal.createGain();
-          osc.type = "sine";
+          osc.type = "triangle";
           osc.frequency.setValueAtTime(n.freq, ahora + n.inicio);
           gain.gain.setValueAtTime(0.001, ahora + n.inicio);
-          gain.gain.exponentialRampToValueAtTime(0.35, ahora + n.inicio + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.95, ahora + n.inicio + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.001, ahora + n.inicio + n.dur);
           osc.connect(gain);
           gain.connect(audioCtxGlobal.destination);
@@ -1907,6 +1903,18 @@
         });
       } catch (e) {}
     }
+
+    document.getElementById("btn-activar-sonido-tv")?.addEventListener("click", () => {
+      solicitarPermisoNotificaciones();
+      reproducirTimbreSala();
+      const btn = document.getElementById("btn-activar-sonido-tv");
+      if (btn) {
+        btn.textContent = "🔊 Sonido TV activo";
+        btn.classList.remove("bg-emerald-600", "hover:bg-emerald-500");
+        btn.classList.add("bg-slate-700", "hover:bg-slate-600");
+      }
+      mostrarToast("Audio de Pantalla Sala activado.", "success");
+    });
 
     function renderSala() {
       const elLlamadosGrid = document.getElementById("tv-llamados-grid");
