@@ -438,36 +438,17 @@
             </div>
             <div id="operador-lista" class="space-y-2.5"></div>
           </div>
-        </div>
-      </section>
 
-      <!-- ========================================================= -->
-      <!-- VISTA 3: PANTALLA DE SALA DE ESPERA (TV / MONITOR)        -->
-      <!-- ========================================================= -->
-      <section id="view-sala" class="view hidden">
-        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
-          <div class="bg-gradient-to-r from-teal-600 to-sky-600 rounded-2xl p-5 text-center shadow">
-            <span class="text-xs uppercase tracking-widest font-bold text-teal-100">
-              Turno Llamado en Ventanilla
-            </span>
-            <h3 id="tv-turno-actual" class="text-5xl sm:text-6xl font-black my-1 tracking-tight">---</h3>
-            <p id="tv-paciente-actual" class="text-sm sm:text-base font-semibold text-white/95">
-              Esperando inicio de jornada
-            </p>
-          </div>
-
-          <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-              Próximos turnos (Aviso de regreso activado)
-            </h4>
-            <div id="tv-proximos" class="space-y-2"></div>
-          </div>
-
-          <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-              Cupos disponibles hoy en sede
-            </h4>
-            <div id="tv-cupos" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <!-- Historial de Pacientes Atendidos (No se borran al reutilizar la tarjeta) -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">📋 Historial de Pacientes Atendidos</h2>
+                <p class="text-xs text-slate-500">Registro de pacientes que ya finalizaron su ruta ocupacional (guardado en Firestore).</p>
+              </div>
+              <span id="historial-contador" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
+            </div>
+            <div id="operador-historial" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </section>
@@ -837,9 +818,16 @@
       const qrKey = params.get("qr_key");
       const verCodigo = params.get("ver");
 
-      // 1. Si viene parámetro ?ver=CODIGO (desde casa o enlace de familiar)
+      // 1. Si viene parámetro ?ver=CODIGO (prioriza SIEMPRE el turno ACTIVO más reciente de esa tarjeta)
       if (verCodigo) {
-        const encontrado = turnosHoy.find(t => t.codigo.toUpperCase() === verCodigo.toUpperCase());
+        const key = verCodigo.toUpperCase();
+        const coincidencias = turnosHoy.filter(t =>
+          t.codigo.toUpperCase() === key ||
+          (t.origen && t.origen.toUpperCase().includes(key))
+        );
+        const encontrado =
+          coincidencias.filter(t => t.estado === "llamando" || t.estado === "esperando").pop() ||
+          coincidencias.pop();
         if (encontrado) {
           turnoActivoId = encontrado.id;
           localStorage.setItem(ACTIVO_KEY, encontrado.id);
@@ -1814,24 +1802,61 @@
           else if (act === "bloquear-tag") toggleBloqueoTarjeta(id);
         });
       });
+
+      // Renderizar Historial de Pacientes Atendidos
+      const contHist = document.getElementById("operador-historial");
+      const badgeHist = document.getElementById("historial-contador");
+      if (contHist && badgeHist) {
+        const atendidos = turnosHoy
+          .filter(t => t.estado === "atendido")
+          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        badgeHist.textContent = atendidos.length;
+        if (atendidos.length === 0) {
+          contHist.innerHTML = `<p class="text-xs text-slate-400 py-2 text-center">Aún no hay pacientes finalizados en el historial.</p>`;
+        } else {
+          contHist.innerHTML = atendidos.map(t => {
+            const totalEx = Array.isArray(t.checklist) ? t.checklist.length : 0;
+            const compEx = Array.isArray(t.checklist) ? t.checklist.filter(i => i.estado === "completado").length : 0;
+            return `
+              <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div>
+                  <strong class="text-slate-900">${t.codigo}</strong>
+                  <span class="font-semibold text-slate-700 ml-1">${t.nombre}</span>
+                  <span class="block text-[11px] text-slate-500">${t.origen} • ${t.hora}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                  ✅ ${totalEx > 0 ? `${compEx}/${totalEx} ex.` : "Atendido"}
+                </span>
+              </div>
+            `;
+          }).join("");
+        }
+      }
     }
 
     // =========================================================================
     // PANTALLA SALA DE ESPERA
     // =========================================================================
     function renderSala() {
+      const elTurnoActual = document.getElementById("tv-turno-actual");
+      const elPacienteActual = document.getElementById("tv-paciente-actual");
+      const elProximos = document.getElementById("tv-proximos");
+      const elCupos = document.getElementById("tv-cupos");
+
+      if (!elTurnoActual || !elPacienteActual || !elProximos || !elCupos) return;
+
       const llamando = turnosHoy.find(t => t.estado === "llamando");
       const destinoSala = llamando && llamando.estacionActual
         ? `${llamando.estacionActual.nombre} (${llamando.estacionActual.consultorio})`
         : (llamando ? llamando.servicioNombre : "");
 
-      document.getElementById("tv-turno-actual").textContent = llamando ? llamando.codigo : "---";
-      document.getElementById("tv-paciente-actual").textContent = llamando
+      elTurnoActual.textContent = llamando ? llamando.codigo : "---";
+      elPacienteActual.textContent = llamando
         ? `${llamando.nombre} → ${destinoSala}`
         : "En espera de próximo llamado";
 
       const proximos = turnosHoy.filter(t => t.estado === "esperando").slice(0, 4);
-      document.getElementById("tv-proximos").innerHTML = proximos.length
+      elProximos.innerHTML = proximos.length
         ? proximos.map((t, i) => `
             <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800 border ${i < UMBRAL_ALERTA_TURNOS ? "border-amber-500/60" : "border-slate-700"}">
               <div>
@@ -1843,7 +1868,7 @@
           `).join("")
         : `<p class="text-xs text-slate-400">Sin turnos pendientes en fila.</p>`;
 
-      document.getElementById("tv-cupos").innerHTML = SERVICIOS_BASE.map((srv) => {
+      elCupos.innerHTML = SERVICIOS_BASE.map((srv) => {
         const emitidos = turnosHoy.filter(t => t.servicio === srv.id).length;
         const libres = Math.max(0, srv.max - emitidos);
         return `
@@ -1890,14 +1915,18 @@
               .map(d => ({ id: d.id, ...d.data() }))
               .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
-            // Si la página se abrió desde una tarjeta NFC (?ver=OC-001), enlaza ese turno siempre
+            // Si la página se abrió desde una tarjeta NFC (?ver=OC-001), prioriza SIEMPRE el turno ACTIVO más reciente
             const params = new URLSearchParams(window.location.search);
             const verCodigo = params.get("ver");
             if (verCodigo) {
-              const encontrado = turnosHoy.find(t =>
-                t.codigo.toUpperCase() === verCodigo.toUpperCase() ||
-                (t.origen && t.origen.toUpperCase().includes(verCodigo.toUpperCase()))
+              const key = verCodigo.toUpperCase();
+              const coincidencias = turnosHoy.filter(t =>
+                t.codigo.toUpperCase() === key ||
+                (t.origen && t.origen.toUpperCase().includes(key))
               );
+              const encontrado =
+                coincidencias.filter(t => t.estado === "llamando" || t.estado === "esperando").pop() ||
+                coincidencias.pop();
               if (encontrado) {
                 turnoActivoId = encontrado.id;
                 localStorage.setItem(ACTIVO_KEY, encontrado.id);
