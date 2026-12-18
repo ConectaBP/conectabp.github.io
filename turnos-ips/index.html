@@ -619,6 +619,7 @@
     let ultimoNivelAlertaDisparado = null;
     let audioCtxGlobal = null;
     let intervaloAlarmaProlongada = null;
+    let ultimoTimestampTV = 0;
     let turnosHoy = [];
     let db = null;
     let auth = null;
@@ -1441,12 +1442,14 @@
       if (USAR_FIREBASE_REAL && db) {
         await updateDoc(doc(db, "ips_turnos", turnoId), {
           estado: "llamando",
+          enConsultorio: false,
           estacionActual,
           checklist: nuevoChecklist,
           llamadoTimestamp
         });
       } else {
         t.estado = "llamando";
+        t.enConsultorio = false;
         t.estacionActual = estacionActual;
         t.checklist = nuevoChecklist;
         t.llamadoTimestamp = llamadoTimestamp;
@@ -1454,6 +1457,19 @@
         renderTodo();
       }
       mostrarToast(`🔔 Llamando a ${t.codigo} (${t.nombre}) a ${ex.nombre}.`, "success");
+    }
+
+    async function marcarPacienteEnConsultorio(turnoId) {
+      const t = turnosHoy.find(x => x.id === turnoId);
+      if (!t) return;
+      tarjetasValidadasEnConsultorio.add(turnoId);
+      if (USAR_FIREBASE_REAL && db) {
+        await updateDoc(doc(db, "ips_turnos", turnoId), { enConsultorio: true });
+      } else {
+        t.enConsultorio = true;
+        guardarEstadoLocal();
+        renderTodo();
+      }
     }
 
     async function completarEstacion(turnoId, examenId) {
@@ -1544,7 +1560,7 @@
           const coincideCodigo = t.codigo.toLowerCase() === filtroBusquedaTarjeta;
           const coincideFicha = t.origen && t.origen.toLowerCase().includes(filtroBusquedaTarjeta);
           if (coincideCodigo || coincideFicha) {
-            tarjetasValidadasEnConsultorio.add(t.id);
+            marcarPacienteEnConsultorio(t.id);
           }
         });
       }
@@ -1584,7 +1600,7 @@
               t.codigo.toLowerCase() === filtroBusquedaTarjeta ||
               (t.origen && t.origen.toLowerCase().includes(filtroBusquedaTarjeta))
             ) {
-              tarjetasValidadasEnConsultorio.add(t.id);
+              marcarPacienteEnConsultorio(t.id);
             }
           });
           statusEl.textContent = `✅ Tarjeta detectada y validada: ${datoLeido}`;
@@ -1819,7 +1835,7 @@
             else if (act === "finalizar") actualizarEstadoTurno(id, "atendido");
             else if (act === "llamar-ex") llamarAEstacion(id, ex);
             else if (act === "validar-tag-demo") {
-              tarjetasValidadasEnConsultorio.add(id);
+              marcarPacienteEnConsultorio(id);
               mostrarToast("Tarjeta física validada en consultorio. Ya puedes finalizar el examen.", "success");
               renderOperador();
             } else if (act === "completar-ex") {
@@ -1862,6 +1878,36 @@
       }
     }
 
+    function reproducirTimbreSala() {
+      try {
+        if (!audioCtxGlobal) {
+          audioCtxGlobal = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtxGlobal.state === "suspended") {
+          audioCtxGlobal.resume();
+        }
+        const ahora = audioCtxGlobal.currentTime;
+        // Timbre suave tipo "Din-Don" de clínica/aeropuerto
+        const tonos = [
+          { freq: 659.25, inicio: 0, dur: 0.35 },
+          { freq: 523.25, inicio: 0.32, dur: 0.55 }
+        ];
+        tonos.forEach((n) => {
+          const osc = audioCtxGlobal.createOscillator();
+          const gain = audioCtxGlobal.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, ahora + n.inicio);
+          gain.gain.setValueAtTime(0.001, ahora + n.inicio);
+          gain.gain.exponentialRampToValueAtTime(0.35, ahora + n.inicio + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ahora + n.inicio + n.dur);
+          osc.connect(gain);
+          gain.connect(audioCtxGlobal.destination);
+          osc.start(ahora + n.inicio);
+          osc.stop(ahora + n.inicio + n.dur + 0.05);
+        });
+      } catch (e) {}
+    }
+
     function renderSala() {
       const elLlamadosGrid = document.getElementById("tv-llamados-grid");
       const elProximos = document.getElementById("tv-proximos");
@@ -1871,10 +1917,21 @@
 
       const turnosDelDia = turnosHoy.filter(t => !t.fecha || t.fecha === fechaHoy);
 
-      // Todos los pacientes que están siendo llamados en este momento (en diferentes consultorios)
+      // Solo mostrar en TV los llamados activos cuyo paciente aún NO ha validado la tarjeta en consultorio
       const llamando = turnosDelDia
-        .filter(t => t.estado === "llamando")
+        .filter(t => t.estado === "llamando" && !t.enConsultorio)
         .sort((a, b) => (b.llamadoTimestamp || 0) - (a.llamadoTimestamp || 0));
+
+      // Reproducir timbre en la TV cada vez que llega un nuevo llamado o re-llamado
+      if (llamando.length > 0) {
+        const tsReciente = llamando[0].llamadoTimestamp || 0;
+        if (tsReciente > ultimoTimestampTV) {
+          if (ultimoTimestampTV !== 0) {
+            reproducirTimbreSala();
+          }
+          ultimoTimestampTV = tsReciente;
+        }
+      }
 
       const enEspera = turnosDelDia.filter(t => t.estado === "esperando");
 
