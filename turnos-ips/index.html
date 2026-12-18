@@ -825,9 +825,27 @@
           t.codigo.toUpperCase() === key ||
           (t.origen && t.origen.toUpperCase().includes(key))
         );
-        const encontrado =
+        let encontrado =
           coincidencias.filter(t => t.estado === "llamando" || t.estado === "esperando").pop() ||
           coincidencias.pop();
+
+        if (encontrado && encontrado.estado === "atendido" && encontrado.origen) {
+          const matchFicha = encontrado.origen.match(/(?:Ficha|NFC)\s+([A-Za-z0-9\-]+)/i);
+          if (matchFicha && matchFicha[1]) {
+            const fichaKey = matchFicha[1].toUpperCase();
+            const activoPorFicha = turnosHoy
+              .filter(t =>
+                (t.estado === "llamando" || t.estado === "esperando") &&
+                t.origen &&
+                t.origen.toUpperCase().includes(fichaKey)
+              )
+              .pop();
+            if (activoPorFicha) {
+              encontrado = activoPorFicha;
+            }
+          }
+        }
+
         if (encontrado) {
           turnoActivoId = encontrado.id;
           localStorage.setItem(ACTIVO_KEY, encontrado.id);
