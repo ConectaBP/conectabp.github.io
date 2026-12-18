@@ -600,6 +600,31 @@
     let turnosHoy = [];
     let db = null;
     let auth = null;
+    let swRegistration = null;
+
+    // Registrar Service Worker en línea para permitir vibración en segundo plano / pantalla bloqueada (Android)
+    if ("serviceWorker" in navigator) {
+      try {
+        const swCode = `
+          self.addEventListener('notificationclick', function(event) {
+            event.notification.close();
+            event.waitUntil(
+              clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(clientList) {
+                for (let i = 0; i < clientList.length; i++) {
+                  if ('focus' in clientList[i]) return clientList[i].focus();
+                }
+                if (clients.openWindow) return clients.openWindow('/');
+              })
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).then((reg) => {
+          swRegistration = reg;
+        }).catch(() => {});
+      } catch (e) {}
+    }
 
     // Desbloquear audio y vibración en el primer toque del usuario (requisito de iOS/Android)
     document.addEventListener("touchstart", () => { solicitarPermisoNotificaciones(); }, { once: true, passive: true });
@@ -734,14 +759,20 @@
       }, 2200);
 
       if ("Notification" in window && Notification.permission === "granted") {
+        const notifOpts = {
+          body: cuerpo,
+          tag: "llamado-ips-urgente",
+          renotify: true,
+          vibrate: [1000, 200, 1000, 200, 1000],
+          requireInteraction: true,
+          silent: false
+        };
         try {
-          new Notification(titulo, {
-            body: cuerpo,
-            tag: "llamado-ips-urgente",
-            renotify: true,
-            vibrate: [800, 200, 800, 200, 1000],
-            requireInteraction: true
-          });
+          if (swRegistration && swRegistration.showNotification) {
+            swRegistration.showNotification(titulo, notifOpts);
+          } else {
+            new Notification(titulo, notifOpts);
+          }
         } catch (e) {}
       }
     }
