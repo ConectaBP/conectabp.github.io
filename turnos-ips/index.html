@@ -593,6 +593,10 @@
     let db = null;
     let auth = null;
 
+    // Desbloquear audio y vibración en el primer toque del usuario (requisito de iOS/Android)
+    document.addEventListener("touchstart", () => { solicitarPermisoNotificaciones(); }, { once: true, passive: true });
+    document.addEventListener("click", () => { solicitarPermisoNotificaciones(); }, { once: true });
+
     async function verificarLicenciaCliente() {
       if (!verificarDominioAutorizado()) return false;
       if (!USAR_FIREBASE_REAL || !db) return true;
@@ -1210,8 +1214,9 @@
             ? `Te están llamando en ${miTurno.estacionActual.nombre} (${miTurno.estacionActual.consultorio}). Dirígete ahora mismo.`
             : "Acércate ahora mismo a la ventanilla de asignación de citas con tu documento.";
 
-          if (ultimoNivelAlertaDisparado !== `llamando_${miTurno.estacionActual?.id || "GEN"}`) {
-            ultimoNivelAlertaDisparado = `llamando_${miTurno.estacionActual?.id || "GEN"}`;
+          const claveLlamado = `llamando_${miTurno.estacionActual?.id || "GEN"}_${miTurno.llamadoTimestamp || 1}`;
+          if (ultimoNivelAlertaDisparado !== claveLlamado) {
+            ultimoNivelAlertaDisparado = claveLlamado;
             iniciarAlarmaProlongada(
               `🚨 ¡${miTurno.codigo} PASA ${estacionInfo}!`,
               miTurno.estacionActual
@@ -1378,21 +1383,24 @@
         return item;
       });
       const estacionActual = { id: ex.id, nombre: ex.nombre, consultorio: ex.consultorio };
+      const llamadoTimestamp = Date.now();
 
       if (USAR_FIREBASE_REAL && db) {
         await updateDoc(doc(db, "ips_turnos", turnoId), {
           estado: "llamando",
           estacionActual,
-          checklist: nuevoChecklist
+          checklist: nuevoChecklist,
+          llamadoTimestamp
         });
       } else {
         t.estado = "llamando";
         t.estacionActual = estacionActual;
         t.checklist = nuevoChecklist;
+        t.llamadoTimestamp = llamadoTimestamp;
         guardarEstadoLocal();
         renderTodo();
       }
-      mostrarToast(`Llamando a ${t.codigo} (${t.nombre}) a ${ex.nombre}.`, "success");
+      mostrarToast(`🔔 Llamando a ${t.codigo} (${t.nombre}) a ${ex.nombre}.`, "success");
     }
 
     async function completarEstacion(turnoId, examenId) {
@@ -1678,10 +1686,12 @@
                   }
                   if (ex.estado === "llamando") {
                     const tarjetaValidada = tarjetasValidadasEnConsultorio.has(t.id);
+                    const btnRellamar = `<button type="button" data-action="llamar-ex" data-id="${t.id}" data-ex="${ex.id}" class="op-btn px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold shadow-sm">🔔 Volver a llamar</button>`;
                     if (tarjetaValidada) {
-                      return `<button type="button" data-action="completar-ex" data-id="${t.id}" data-ex="${ex.id}" class="op-btn px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm">✓ Finalizar ${ex.nombre} (Tarjeta OK)</button>`;
+                      return `${btnRellamar} <button type="button" data-action="completar-ex" data-id="${t.id}" data-ex="${ex.id}" class="op-btn px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm">✓ Finalizar ${ex.nombre} (Tarjeta OK)</button>`;
                     }
                     return `
+                      ${btnRellamar}
                       <button type="button" data-action="validar-tag-demo" data-id="${t.id}" class="op-btn px-2.5 py-1 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold">
                         📡 Validar tarjeta para finalizar ${ex.nombre}
                       </button>
