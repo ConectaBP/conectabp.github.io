@@ -81,7 +81,7 @@
       <section id="view-paciente" class="view space-y-4">
 
         <!-- Pantalla de bienvenida cuando aún no se ha escaneado la tarjeta de recepción -->
-        <div id="bloqueo-fisico-card" class="hidden bg-white rounded-2xl p-6 shadow-sm border-2 border-teal-300 text-center space-y-4">
+        <div id="bloqueo-fisico-card" class="bg-white rounded-2xl p-6 shadow-sm border-2 border-teal-300 text-center space-y-4">
           <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-3xl">
             🪪
           </div>
@@ -1827,10 +1827,10 @@
               .map(d => ({ id: d.id, ...d.data() }))
               .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
-            // Si la página se abrió desde una tarjeta NFC (?ver=OC-001), enlaza el turno apenas llegan los datos
+            // Si la página se abrió desde una tarjeta NFC (?ver=OC-001), enlaza ese turno siempre
             const params = new URLSearchParams(window.location.search);
             const verCodigo = params.get("ver");
-            if (verCodigo && !turnoActivoId) {
+            if (verCodigo) {
               const encontrado = turnosHoy.find(t =>
                 t.codigo.toUpperCase() === verCodigo.toUpperCase() ||
                 (t.origen && t.origen.toUpperCase().includes(verCodigo.toUpperCase()))
@@ -1859,8 +1859,9 @@
       });
     }
 
-    // Arranque seguro tras verificar licencia
+    // Arranque seguro: muestra la interfaz de inmediato y luego valida licencia
     renderSelectorExamenesRecepcion();
+    renderTodo();
     verificarLicenciaCliente().then((autorizado) => {
       if (autorizado) {
         evaluarAccesoInicial().then(() => renderTodo());
