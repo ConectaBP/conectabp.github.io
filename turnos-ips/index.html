@@ -205,15 +205,23 @@
             <p id="ticket-paciente" class="text-sm font-semibold text-slate-700"></p>
 
             <!-- Barra de alarma sonora prolongada activa -->
-            <div id="banner-alarma-activa" class="hidden mt-4 p-4 rounded-2xl bg-red-600 text-white space-y-2 shadow-lg">
-              <p class="text-base font-black uppercase tracking-wide">
-                🔔 ¡LLAMADO A CONSULTORIO!
+            <div id="banner-alarma-activa" class="hidden mt-4 p-5 rounded-2xl bg-red-600 text-white space-y-3 shadow-2xl border-4 border-red-300 animate-pulse">
+              <p class="text-lg sm:text-xl font-black uppercase tracking-wide">
+                🚨 ¡ES TU TURNO!
               </p>
-              <p class="text-xs text-red-100">
-                Te están esperando en tu siguiente examen. Entrega tu tarjeta física al ingresar al consultorio.
+              <div class="bg-white/15 rounded-xl p-3 border border-white/30">
+                <p id="banner-alarma-examen" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-red-100">
+                  PASA AHORA A:
+                </p>
+                <p id="banner-alarma-consultorio" class="text-3xl sm:text-4xl font-black tracking-tight text-white mt-0.5">
+                  CONS. --
+                </p>
+              </div>
+              <p class="text-xs text-red-100 font-medium">
+                Entrega tu tarjeta física NFC al profesional al ingresar al consultorio.
               </p>
               <button type="button" id="btn-detener-alarma"
-                class="w-full py-3 px-4 rounded-xl bg-white text-red-700 font-black text-sm shadow transition">
+                class="w-full py-3.5 px-4 rounded-xl bg-white text-red-700 font-black text-sm shadow-lg transition hover:bg-red-50">
                 🔇 SILENCIAR ALARMA (YA VOY AL CONSULTORIO)
               </button>
             </div>
@@ -696,31 +704,41 @@
           osc.start(ahora + idx * 0.22);
           osc.stop(ahora + idx * 0.22 + 0.21);
         });
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Audio bloqueado o no disponible:", e);
+      }
 
       if ("vibrate" in navigator) {
-        navigator.vibrate(urgente ? [800, 200, 800, 200, 1000] : [600, 250, 600]);
+        navigator.vibrate(urgente ? [800, 200, 800, 200, 1000] : [500, 200, 500]);
       }
     }
 
-    function iniciarAlarmaProlongada(titulo, cuerpo, urgente = false) {
+    function iniciarAlarmaProlongada(titulo, cuerpo, urgente = false, examenNombre = "", consultorioUbicacion = "") {
       detenerAlarmaProlongada();
-      document.getElementById("banner-alarma-activa").classList.remove("hidden");
+      const banner = document.getElementById("banner-alarma-activa");
+      banner.classList.remove("hidden");
+
+      const elExamen = document.getElementById("banner-alarma-examen");
+      const elCons = document.getElementById("banner-alarma-consultorio");
+      if (elExamen) {
+        elExamen.textContent = examenNombre ? `PASA A: ${examenNombre.toUpperCase()}` : "PASA AHORA A:";
+      }
+      if (elCons) {
+        elCons.textContent = consultorioUbicacion ? consultorioUbicacion.toUpperCase() : "VENTANILLA";
+      }
 
       reproducirPulsoSirena(urgente);
-      let ciclos = 0;
+      // Continúa sonando y vibrando en bucle hasta que el paciente la silencie manualmente
       intervaloAlarmaProlongada = setInterval(() => {
-        ciclos++;
         reproducirPulsoSirena(urgente);
-        if (ciclos >= 5) {
-          detenerAlarmaProlongada();
-        }
       }, 2200);
 
       if ("Notification" in window && Notification.permission === "granted") {
         try {
           new Notification(titulo, {
             body: cuerpo,
+            tag: "llamado-ips-urgente",
+            renotify: true,
             vibrate: [800, 200, 800, 200, 1000],
             requireInteraction: true
           });
@@ -1222,7 +1240,9 @@
               miTurno.estacionActual
                 ? `Dirígete a ${miTurno.estacionActual.nombre} (${miTurno.estacionActual.consultorio}).`
                 : "Pasa ahora mismo a la ventanilla de la IPS.",
-              true
+              true,
+              miTurno.estacionActual?.nombre || "Atención",
+              miTurno.estacionActual?.consultorio || "Ventanilla"
             );
           }
         } else if (miTurno.estado === "atendido") {
@@ -1310,9 +1330,11 @@
     document.getElementById("btn-test-alerta").addEventListener("click", () => {
       solicitarPermisoNotificaciones();
       iniciarAlarmaProlongada(
-        "⚠️ Prueba de Alarma Adulto Mayor",
-        "Así sonará y vibrará el teléfono durante 12 segundos cuando falten 3 turnos.",
-        true
+        "🚨 ¡PRUEBA DE LLAMADO URGENTE!",
+        "Así sonará, vibrará y mostrará en grande el consultorio cuando te llamen.",
+        true,
+        "Fonoaudiología",
+        "Consultorio 2"
       );
     });
 
