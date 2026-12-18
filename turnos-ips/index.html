@@ -33,7 +33,7 @@
       </div>
       <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Conecta Turnos IPS</h1>
       <p class="text-xs sm:text-sm text-teal-100 mt-0.5">
-        Toma tu turno con NFC o QR en la IPS y espéralo desde tu casa con alerta sonora
+        Ruta de Exámenes Ocupacionales • Checklist con Tarjeta NFC y llamado a consultorios
       </p>
     </div>
   </header>
@@ -76,56 +76,45 @@
     <main class="max-w-2xl mx-auto px-4 pt-5">
 
       <!-- ========================================================= -->
-      <!-- VISTA 1: PACIENTE (CANDADOS NFC/QR + MODO CASA)           -->
+      <!-- VISTA 1: PACIENTE (CONSULTA DE CHECKLIST CON TARJETA NFC) -->
       <!-- ========================================================= -->
       <section id="view-paciente" class="view space-y-4">
 
-        <!-- Pantalla de bloqueo cuando se intenta entrar fuera de la IPS -->
-        <div id="bloqueo-fisico-card" class="hidden bg-white rounded-2xl p-6 shadow-sm border-2 border-amber-300 text-center space-y-4">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl">
-            🔒
+        <!-- Pantalla de bienvenida cuando aún no se ha escaneado la tarjeta de recepción -->
+        <div id="bloqueo-fisico-card" class="hidden bg-white rounded-2xl p-6 shadow-sm border-2 border-teal-300 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-3xl">
+            🪪
           </div>
           <div>
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-              Candado Anti-Trampa Activo
+            <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">
+              Seguimiento y Alertas
             </span>
             <h2 class="text-xl font-extrabold text-slate-900 mt-2">
-              Debes estar en la IPS para pedir turno
+              Sigue tus Exámenes y Activa Alertas
             </h2>
             <p id="bloqueo-razon" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Para evitar filas virtuales desde casa, acércate a la entrada de la IPS y toca con tu celular la etiqueta NFC o escanea el código QR en la puerta.
+              Ingresa tu código de turno o acerca tu tarjeta NFC para ver qué exámenes te faltan y recibir aviso sonoro y vibración cuando te llamen.
             </p>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-3.5 text-left text-xs text-slate-600 border border-slate-200 space-y-1">
-            <p><strong>1.</strong> Si tienes NFC: acerca el celular al sticker en la puerta.</p>
-            <p><strong>2.</strong> Si no tienes NFC: escanea el QR (valida GPS a menos de 80 m).</p>
-            <p><strong>3.</strong> Una vez reclames tu turno, podrás irte a tu casa y monitorearlo aquí.</p>
-          </div>
-
-          <!-- Simulador de accesos físicos para demostración -->
-          <div class="pt-2 border-t border-slate-200 space-y-2">
-            <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400">
-              Simulador de Pruebas en Vista Previa
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button type="button" id="btn-simular-nfc"
-                class="py-3 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">
-                📡 Simular Toque NFC en IPS
-              </button>
-              <button type="button" id="btn-simular-qr"
-                class="py-3 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
-                📷 Simular Escaneo QR en IPS
+          <!-- Consulta rápida por código de turno o ficha (opcional si no usa NFC) -->
+          <div class="pt-2 border-t border-slate-200 space-y-2.5">
+            <div class="flex gap-2">
+              <input type="text" id="input-consultar-turno" placeholder="Ej. OC-001 o F-01"
+                class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <button type="button" id="btn-consultar-turno"
+                class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">
+                Ver mi Ruta
               </button>
             </div>
-            <button type="button" id="btn-simular-qr-lejos"
-              class="w-full py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition">
-              🚫 Simular foto de QR escaneada desde casa (Fuera de rango GPS)
+            <button type="button" id="btn-simular-nfc"
+              class="w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">
+              📡 Simular toque de tarjeta NFC (Ver OC-001)
             </button>
           </div>
         </div>
 
-        <!-- Formulario de solicitud (Solo visible tras validar NFC o QR en sede) -->
+        <!-- Formulario de solicitud (Oculto por defecto; los turnos se asignan en recepción) -->
         <div id="registro-card" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
             <span id="metodo-acceso-badge" class="inline-flex items-center gap-1.5 bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold px-3 py-1 rounded-full">
@@ -199,8 +188,8 @@
         <div id="ticket-card" class="hidden space-y-4">
           <div id="ticket-box" class="bg-white rounded-2xl p-5 shadow-sm border-2 border-teal-600 text-center transition-all">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">
-                🏠 Modo Seguimiento en Casa
+              <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">
+                🏥 En Recorrido Presencial • IPS
               </span>
               <span id="url-seguimiento-badge" class="text-[11px] font-mono text-slate-500">
                 ?ver=---
@@ -218,14 +207,14 @@
             <!-- Barra de alarma sonora prolongada activa -->
             <div id="banner-alarma-activa" class="hidden mt-4 p-4 rounded-2xl bg-red-600 text-white space-y-2 shadow-lg">
               <p class="text-base font-black uppercase tracking-wide">
-                🔔 ¡ALARMA DE REGRESO A LA IPS!
+                🔔 ¡LLAMADO A CONSULTORIO!
               </p>
               <p class="text-xs text-red-100">
-                Tu turno está muy cerca. Presiona el botón para detener el sonido y dirígete a ventanilla.
+                Te están esperando en tu siguiente examen. Entrega tu tarjeta física al ingresar al consultorio.
               </p>
               <button type="button" id="btn-detener-alarma"
                 class="w-full py-3 px-4 rounded-xl bg-white text-red-700 font-black text-sm shadow transition">
-                🔇 SILENCIAR ALARMA (YA VOY EN CAMINO)
+                🔇 SILENCIAR ALARMA (YA VOY AL CONSULTORIO)
               </button>
             </div>
 
@@ -270,19 +259,19 @@
 
             <div id="ticket-alerta-box" class="mt-4 p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-left">
               <p id="ticket-mensaje" class="text-xs sm:text-sm text-teal-900 font-medium leading-relaxed">
-                Puedes ir a tu casa o hacer diligencias. Te avisaremos con alarma sonora fuerte cuando falten 3 turnos.
+                Permanece en la sala de espera. Entrega tu tarjeta física en cada consultorio y devuélvela al final en recepción para reclamar tu resultado.
               </p>
             </div>
 
-            <!-- Botones de prueba y enlace familiar -->
+            <!-- Botones de prueba y copia de enlace -->
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" id="btn-test-alerta"
                 class="py-3 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
-                🔊 Probar alarma adulto mayor (12s)
+                🔊 Probar alarma de llamado (12s)
               </button>
               <button type="button" id="btn-compartir-familiar"
                 class="py-3 px-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
-                👨‍👩‍👧 Copiar enlace para familiar
+                📋 Copiar enlace de mi checklist
               </button>
             </div>
 
@@ -1233,82 +1222,78 @@
           }
         } else if (miTurno.estado === "atendido") {
           detenerAlarmaProlongada();
-          box.classList.add("border-slate-300");
-          pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700 mb-2";
-          pill.textContent = "Trámite finalizado";
-          alertaBox.className = "mt-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-left";
-          mensaje.className = "text-xs sm:text-sm text-slate-700 font-medium";
-          mensaje.textContent = "Tu turno ya fue atendido. Gracias por usar Conecta Turnos IPS.";
+          box.classList.add("border-emerald-600");
+          pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 mb-2";
+          pill.textContent = "✅ ¡Recorrido completado!";
+          alertaBox.className = "mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-left";
+          mensaje.className = "text-xs sm:text-sm text-emerald-950 font-bold leading-relaxed";
+          mensaje.textContent = "Has terminado todos tus exámenes ocupacionales. Entrega tu tarjeta NFC en recepción para reclamar tu certificado / resultado.";
         } else if (turnosDelante <= UMBRAL_ALERTA_TURNOS) {
           box.classList.add("border-amber-500", "alerta-proxima");
           pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 mb-2";
-          pill.textContent = `⚠️ ¡PREPÁRATE! FALTAN ${turnosDelante} TURNO(S)`;
+          pill.textContent = `⏳ Atento en sala • ${turnosDelante} delante`;
           alertaBox.className = "mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-left";
           mensaje.className = "text-xs sm:text-sm text-amber-950 font-bold leading-relaxed";
-          mensaje.textContent = `¡Sal hacia la IPS ahora mismo! Solo quedan ${turnosDelante} persona(s) antes de tu turno ${miTurno.codigo}.`;
-
-          if (ultimoNivelAlertaDisparado !== "proximo") {
-            ultimoNivelAlertaDisparado = "proximo";
-            iniciarAlarmaProlongada(
-              `⚠️ Turno ${miTurno.codigo} próximo`,
-              `Faltan ${turnosDelante} turnos. Dirígete hacia la IPS ahora mismo.`,
-              false
-            );
-          }
+          mensaje.textContent = `Ten tu tarjeta física a la mano. En cualquier momento te llamarán a tu siguiente consultorio.`;
         } else {
+          detenerAlarmaProlongada();
           box.classList.add("border-teal-600");
           pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 mb-2";
-          pill.textContent = `En espera • Registrado ${miTurno.hora}`;
+          pill.textContent = `En espera • ${turnosDelante} delante`;
           alertaBox.className = "mt-4 p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-left";
           mensaje.className = "text-xs sm:text-sm text-teal-900 font-medium leading-relaxed";
-          mensaje.textContent = `Puedes esperar en tu casa o hacer diligencias. La alarma sonará fuerte cuando falten ${UMBRAL_ALERTA_TURNOS} turnos.`;
+          mensaje.textContent = "Permanece en la sala de espera. Entrega tu tarjeta física en cada consultorio y devuélvela al final en recepción para reclamar tu resultado.";
         }
-        return;
-      }
-
-      // Si no tiene turno activo, verifica pase físico NFC/QR
-      ticCard.classList.add("hidden");
-      if (paseNfcValido) {
-        bloqueoCard.classList.add("hidden");
-        regCard.classList.remove("hidden");
-        document.getElementById("metodo-acceso-badge").textContent =
-          metodoIngresoActual.startsWith("QR") ? `📷 ${metodoIngresoActual}` : "📡 Punto NFC Verificado en Sede";
       } else {
-        regCard.classList.add("hidden");
-        bloqueoCard.classList.remove("hidden");
+        detenerAlarmaProlongada();
+        ticCard.classList.add("hidden");
+        if (paseNfcValido) {
+          bloqueoCard.classList.add("hidden");
+          regCard.classList.remove("hidden");
+        } else {
+          regCard.classList.add("hidden");
+          bloqueoCard.classList.remove("hidden");
+        }
       }
     }
 
-    // Botones de simulación de candados físicos y alertas
-    document.getElementById("btn-simular-nfc").addEventListener("click", () => {
-      paseNfcValido = true;
-      metodoIngresoActual = "NFC Móvil";
-      mostrarToast("Toque físico en etiqueta NFC validado. Formulario habilitado.", "success");
+    // Botones de consulta por tarjeta NFC / código en la pantalla del paciente
+    document.getElementById("btn-consultar-turno").addEventListener("click", () => {
+      const q = document.getElementById("input-consultar-turno").value.trim().toLowerCase();
+      if (!q) {
+        mostrarToast("Escribe tu código de turno (ej. OC-001) o número de ficha (ej. F-01).", "warning");
+        return;
+      }
+      const encontrado = turnosHoy.find(t =>
+        t.codigo.toLowerCase() === q ||
+        (t.origen && t.origen.toLowerCase().includes(q))
+      );
+      if (!encontrado) {
+        mostrarToast("No encontramos una ruta activa con ese código o ficha.", "warning");
+        return;
+      }
+      turnoActivoId = encontrado.id;
+      localStorage.setItem(ACTIVO_KEY, encontrado.id);
+      limpiarUrlAEstadoSeguro(encontrado.codigo);
+      mostrarToast(`Checklist de ${encontrado.codigo} (${encontrado.nombre}) cargado.`, "success");
       renderTicketPaciente();
     });
 
-    document.getElementById("btn-simular-qr").addEventListener("click", async () => {
-      const gps = await verificarUbicacionGPS(true);
-      if (gps.ok) {
-        paseNfcValido = true;
-        metodoIngresoActual = `QR en Sede (${gps.distancia}m)`;
-        mostrarToast(`QR validado con GPS a ${gps.distancia}m de la IPS.`, "success");
-        renderTicketPaciente();
+    document.getElementById("btn-simular-nfc").addEventListener("click", () => {
+      const demo = turnosHoy.find(t => t.codigo === "OC-001") || turnosHoy[0];
+      if (!demo) {
+        mostrarToast("No hay turnos de ejemplo cargados.", "warning");
+        return;
       }
-    });
-
-    document.getElementById("btn-simular-qr-lejos").addEventListener("click", () => {
-      paseNfcValido = false;
-      document.getElementById("bloqueo-razon").textContent =
-        "Estás a 1.420 metros de la IPS (máximo permitido: 80 m). No se permite escanear fotos del QR enviadas por WhatsApp desde casa.";
-      mostrarToast("Acceso bloqueado: ubicación GPS fuera del perímetro de la IPS.", "urgent");
+      turnoActivoId = demo.id;
+      localStorage.setItem(ACTIVO_KEY, demo.id);
+      limpiarUrlAEstadoSeguro(demo.codigo);
+      mostrarToast(`Tarjeta NFC detectada: ${demo.codigo} (${demo.nombre}).`, "success");
       renderTicketPaciente();
     });
 
     document.getElementById("btn-probar-bloqueo").addEventListener("click", () => {
       paseNfcValido = false;
-      document.getElementById("bloqueo-razon").textContent =
-        "El enlace anterior ya expiró o fue abierto fuera de la IPS. Toca el sticker NFC o escanea el QR en la entrada.";
       renderTicketPaciente();
     });
 
