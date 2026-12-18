@@ -515,12 +515,12 @@
     // CONFIGURACIÓN FIREBASE (Reemplaza con tus credenciales reales en producción)
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROJECT_ID",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
+      apiKey: "AIzaSyCuIRz3-_VKUADLqyBJQi2SODPISSDQt_0",
+      authDomain: "conectaturnosips.firebaseapp.com",
+      projectId: "conectaturnosips",
+      storageBucket: "conectaturnosips.firebasestorage.app",
+      messagingSenderId: "54644432932",
+      appId: "1:54644432932:web:a82579bef71593a67778b1"
     };
 
     const USAR_FIREBASE_REAL = firebaseConfig.apiKey !== "TU_API_KEY";
@@ -1776,10 +1776,17 @@
         });
 
         const qTurnos = query(collection(db, "ips_turnos"), where("fecha", "==", fechaHoy), orderBy("timestamp", "asc"));
-        onSnapshot(qTurnos, (snapshot) => {
-          turnosHoy = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderTodo();
-        });
+        onSnapshot(
+          qTurnos,
+          (snapshot) => {
+            turnosHoy = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderTodo();
+          },
+          (error) => {
+            console.warn("Firestore listener error:", error);
+            mostrarToast("Permisos de Firestore bloqueados. Revisa la pestaña 'Reglas' en Firebase.", "warning");
+          }
+        );
       } catch (e) {
         cargarEstadoLocal();
       }
