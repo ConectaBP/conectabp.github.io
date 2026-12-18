@@ -1558,6 +1558,47 @@
       document.getElementById("op-panel").classList.remove("hidden");
     });
 
+    // Inicio de sesión real con Firebase Auth para el operador
+    async function iniciarSesionOperador() {
+      const email = document.getElementById("op-email").value.trim();
+      const pass = document.getElementById("op-pass").value;
+
+      if (!email || !pass) {
+        mostrarToast("Ingresa tu correo y contraseña institucional.", "warning");
+        return;
+      }
+
+      if (!USAR_FIREBASE_REAL || !auth) {
+        mostrarToast("Firebase no está configurado. Usa 'Acceso Demo Vista Previa'.", "warning");
+        return;
+      }
+
+      const btn = document.getElementById("btn-unlock");
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        mostrarToast("Sesión iniciada correctamente.", "success");
+      } catch (err) {
+        let msg = "No se pudo iniciar sesión. Verifica tu correo y contraseña.";
+        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+          msg = "Correo o contraseña incorrectos (verifica el usuario en Firebase Authentication).";
+        } else if (err.code === "auth/invalid-email") {
+          msg = "El formato del correo no es válido.";
+        }
+        mostrarToast(msg, "urgent");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Iniciar Sesión Operador";
+      }
+    }
+
+    document.getElementById("btn-unlock").addEventListener("click", iniciarSesionOperador);
+    document.getElementById("op-pass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") iniciarSesionOperador();
+    });
+
     document.getElementById("btn-logout-op").addEventListener("click", async () => {
       if (USAR_FIREBASE_REAL && auth) {
         await signOut(auth);
