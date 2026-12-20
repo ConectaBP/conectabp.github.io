@@ -25,12 +25,25 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Papi Henry">
+    <link rel="apple-touch-icon" href="https://soyconectaplus.com/papihenry/logo.jpg">
 
+    <!-- Meta etiquetas Open Graph / Twitter para vista previa en WhatsApp, Facebook, Instagram -->
     <meta property="og:title" content="Papi Henry - Comidas Rápidas">
     <meta property="og:description" content="¡El mejor sabor de Puerto Berrío! Hamburguesas, Salchipapas, Salchipollos, Choripapas, Chuzos, Perros, Mandingas, Carnes, Picadas y más. Domicilio $1.000.">
     <meta property="og:url" content="https://soyconectaplus.com/papihenry/">
     <meta property="og:image" content="https://soyconectaplus.com/papihenry/logo.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
     <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Papi Henry - Comidas Rápidas">
+    <meta name="twitter:description" content="Hamburguesas, Salchipapas, Salchipollos, Chuzos, Perros, Mandingas, Carnes y Picadas. Domicilio $1.000.">
+    <meta name="twitter:image" content="https://soyconectaplus.com/papihenry/logo.jpg">
+
+    <!-- Manifest PWA incrustado para instalación directa -->
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Papi%20Henry%20Comidas%20R%C3%A1pidas%22%2C%22short_name%22%3A%22Papi%20Henry%22%2C%22description%22%3A%22Comidas%20R%C3%A1pidas%20en%20Puerto%20Berr%C3%ADo%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22https%3A%2F%2Fsoyconectaplus.com%2Fpapihenry%2F%22%2C%22background_color%22%3A%22%23141414%22%2C%22theme_color%22%3A%22%23E31E24%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fsoyconectaplus.com%2Fpapihenry%2Flogo.jpg%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fsoyconectaplus.com%2Fpapihenry%2Flogo.jpg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
 
     <title>Papi Henry - Comidas Rápidas | Puerto Berrío</title>
 
@@ -66,6 +79,24 @@
 
     <!-- QRCode.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVCW2M6LSK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HVCW2M6LSK');
+
+      function rastrearEvento(nombreEvento) {
+          if (typeof gtag === 'function') {
+              gtag('event', nombreEvento, {
+                  'event_category': 'Interaccion_PapiHenry',
+                  'event_label': nombreEvento
+              });
+          }
+      }
+    </script>
 
     <style>
         body {
@@ -209,10 +240,10 @@
 
         <!-- PIE DE PÁGINA -->
         <footer class="bg-[#0e0e0e] border-t border-papi-yellow/20 px-4 py-6 text-center text-xs text-gray-400 space-y-2 pb-24">
-            <p class="font-bold text-papi-yellow uppercase tracking-wider">Papi Henry Comidas Rápidas</p>
-            <p><i class="fas fa-clock text-papi-red mr-1"></i> Abierto todos los días: 5:30 PM a 11:20 PM</p>
-            <p><i class="fab fa-whatsapp text-emerald-400 mr-1"></i> Domicilios Solo WhatsApp: <strong class="text-white">300 338 9716</strong> · Valor Domicilio: <strong class="text-papi-yellow">$1.000</strong></p>
-            <div class="pt-2 flex justify-center items-center gap-3">
+            <div class="pt-2 flex justify-center items-center gap-3 flex-wrap">
+                <button id="install-app-btn" class="bg-gradient-to-r from-papi-yellow to-papi-amber text-papi-dark text-[11px] font-extrabold px-4 py-1.5 rounded-full shadow hover:brightness-110 transition-all flex items-center gap-1.5">
+                    <i class="fas fa-download"></i> Instalar App
+                </button>
                 <button id="save-contact-btn" class="bg-papi-card hover:bg-papi-yellow hover:text-black text-papi-cream text-[11px] font-bold px-3.5 py-1.5 rounded-full border border-white/10 transition-all">
                     <i class="fas fa-address-book mr-1"></i> Guardar Contacto
                 </button>
@@ -919,6 +950,26 @@
                 a.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
                 a.download = 'PapiHenry.vcf';
                 a.click();
+            });
+
+            // Instalación directa de la App (PWA)
+            let deferredInstallPrompt = null;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            document.getElementById('install-app-btn')?.addEventListener('click', async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    const { outcome } = await deferredInstallPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        showToast('¡Instalando Papi Henry!');
+                    }
+                    deferredInstallPrompt = null;
+                } else {
+                    showToast('Ya está instalada o usa "Agregar a inicio" en tu navegador');
+                }
             });
 
             // Acceso interno
