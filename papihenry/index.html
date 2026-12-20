@@ -180,15 +180,24 @@
             </div>
         </section>
 
-        <!-- BUSCADOR Y FILTRO DE CATEGORÍAS -->
-        <section class="px-4 space-y-3 mb-4">
+        <!-- BUSCADOR Y PESTAÑAS DE CATEGORÍAS -->
+        <section class="px-4 mb-5 space-y-3">
+            <!-- Buscador rápido -->
             <div class="relative">
-                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-papi-yellow text-sm"></i>
-                <input id="menu-search-input" type="text" placeholder="Buscar hamburguesa, salchipapa, chuzo, bebida..." class="w-full bg-papi-card text-white text-xs sm:text-sm rounded-2xl pl-10 pr-4 py-3 border border-white/10 focus:outline-none focus:border-papi-yellow transition-colors">
+                <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-papi-yellow text-xs"></i>
+                <input type="text" id="menu-search-input" placeholder="Buscar hamburguesa, salchipapa, chuzo, bebida..." class="w-full bg-papi-card text-white text-xs rounded-2xl pl-9 pr-4 py-3 border border-white/15 focus:outline-none focus:border-papi-yellow placeholder-gray-500 shadow">
             </div>
 
-            <!-- Pestañas de Categorías (Todas + las 14 categorías exactas de la carta) -->
-            <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Pestañas de Categorías (Todas visibles en cuadrícula, sin necesidad de deslizar) -->
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-papi-cream/80 flex items-center gap-1.5">
+                    <i class="fas fa-list text-papi-yellow"></i> Categorías de la carta
+                </span>
+                <button id="toggle-cats-btn" onclick="toggleCategoriesGrid()" class="text-[11px] font-bold text-papi-yellow hover:underline flex items-center gap-1">
+                    <span id="toggle-cats-text">Ocultar</span> <i id="toggle-cats-icon" class="fas fa-chevron-up text-[10px]"></i>
+                </button>
+            </div>
+            <div id="category-tabs" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pb-1">
                 <!-- Se genera por JS -->
             </div>
         </section>
@@ -210,6 +219,14 @@
                 <button id="discreet-staff-btn" aria-label="Acceso interno" class="w-8 h-8 rounded-full text-gray-600 hover:text-papi-yellow flex items-center justify-center text-xs transition-colors">
                     <i class="fas fa-key"></i>
                 </button>
+            </div>
+
+            <!-- Sello Conecta+ -->
+            <div class="mt-4 pt-4 border-t border-white/10 flex flex-col items-center">
+                <p class="text-[11px] text-gray-400 mb-2">Este sitio fue elaborado por <span class="text-white font-bold tracking-wide">Conecta+</span></p>
+                <a href="https://wa.me/573125749480?text=¡Hola!%20Me%20encantó%20la%20tarjeta%20digital%20de%20Papi%20Henry%20y%20quiero%20crear%20una%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-papi-card text-papi-cream text-[11px] font-bold py-2 px-4 rounded-full border border-papi-yellow/30 hover:bg-papi-yellow hover:text-papi-dark transition-all shadow-sm">
+                    <i class="fab fa-whatsapp text-emerald-400 mr-1.5 text-sm"></i> Solicitar el mío
+                </a>
             </div>
         </footer>
 
@@ -581,13 +598,31 @@
         // =====================================================================
         // RENDER CATEGORÍAS Y CARTA
         // =====================================================================
+        function toggleCategoriesGrid() {
+            const tabsEl = document.getElementById('category-tabs');
+            const textEl = document.getElementById('toggle-cats-text');
+            const iconEl = document.getElementById('toggle-cats-icon');
+            if (!tabsEl) return;
+            const isHidden = tabsEl.classList.toggle('hidden');
+            if (textEl) textEl.textContent = isHidden ? 'Ver todas' : 'Ocultar';
+            if (iconEl) iconEl.className = isHidden ? 'fas fa-chevron-down text-[10px]' : 'fas fa-chevron-up text-[10px]';
+        }
+
         function renderCategoryTabs() {
             const tabsEl = document.getElementById('category-tabs');
             tabsEl.innerHTML = CATEGORIES.map(c => `
-                <button onclick="selectCategory('${c.id}')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${selectedCategory === c.id ? 'bg-papi-red text-white border border-papi-yellow shadow' : 'bg-papi-card text-gray-300 border border-white/10 hover:border-papi-yellow'}">
-                    <i class="fas ${c.icon} text-[11px]"></i> ${c.label}
+                <button onclick="selectCategory('${c.id}')" class="px-2 py-2.5 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wide transition-all flex flex-col items-center justify-center gap-1 text-center leading-tight ${selectedCategory === c.id ? 'bg-papi-red text-white border-2 border-papi-yellow shadow-md' : 'bg-papi-card text-gray-300 border border-white/10 hover:border-papi-yellow'}">
+                    <i class="fas ${c.icon} text-xs ${selectedCategory === c.id ? 'text-papi-yellow' : 'text-papi-yellow/80'}"></i>
+                    <span>${c.label}</span>
                 </button>
             `).join('');
+        }
+
+        function selectCategory(id) {
+            selectedCategory = id;
+            renderCategoryTabs();
+            renderMenu();
+            document.getElementById('menu-container')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function selectCategory(id) {
@@ -806,13 +841,13 @@
             updateCartUI();
             updateStoreStatus();
 
-            document.getElementById('menu-search-input').addEventListener('input', (e) => {
+            document.getElementById('menu-search-input')?.addEventListener('input', (e) => {
                 searchQuery = e.target.value;
                 renderMenu();
             });
 
-            document.getElementById('floating-cart-btn').addEventListener('click', () => openPopup('cart-popup'));
-            document.getElementById('delivery-type').addEventListener('change', (e) => {
+            document.getElementById('floating-cart-btn')?.addEventListener('click', () => openPopup('cart-popup'));
+            document.getElementById('delivery-type')?.addEventListener('change', (e) => {
                 document.getElementById('address-wrapper').style.display = e.target.value === 'Recoger en local' ? 'none' : 'block';
                 updateCartUI();
             });
