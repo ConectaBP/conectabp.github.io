@@ -109,30 +109,27 @@
     <!-- ===================================================================== -->
     <div id="customer-view" class="w-full max-w-2xl bg-papi-pattern md:rounded-3xl md:shadow-[0_25px_70px_rgba(0,0,0,0.9)] md:border-2 md:border-papi-yellow/30 min-h-screen md:min-h-0 overflow-hidden relative text-white">
 
-        <!-- HERO HEADER CON ESTILO PROPIO (ROJO & AMARILLO) -->
-        <header class="relative bg-gradient-to-br from-papi-red via-papi-darkred to-[#2a0406] px-5 pt-5 pb-14 text-center overflow-hidden">
+        <!-- HERO HEADER COMPACTO, CENTRADO Y NÍTIDO -->
+        <header class="relative bg-gradient-to-br from-papi-red via-papi-darkred to-[#2a0406] px-5 pt-5 pb-12 text-center overflow-hidden">
             <!-- Foto de portada local (portada.jpg en la misma carpeta del index.html) -->
-            <img src="portada.jpg" alt="Portada Papi Henry" class="absolute inset-0 w-full h-full object-cover object-center opacity-45 pointer-events-none" onerror="this.style.display='none'">
-            <!-- Capa degradada oscura para asegurar lectura del título y el logo -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-papi-darkred/55 to-[#141414]/90 pointer-events-none"></div>
-            <!-- Rayos decorativos sutiles -->
-            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background: repeating-conic-gradient(from 0deg at 50% 45%, #FFC107 0deg 10deg, transparent 10deg 20deg);"></div>
+            <img src="portada.jpg" alt="Portada Papi Henry" class="absolute inset-0 w-full h-full object-cover object-center opacity-100 pointer-events-none" onerror="this.style.display='none'">
+            <!-- Degradado oscuro sutil abajo para resaltar el título y arriba para los badges -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-[#141414]/95 pointer-events-none"></div>
 
-            <!-- Barra superior: Estado y Domicilio -->
-            <div class="relative z-10 flex items-center justify-between gap-2 mb-4">
-                <div id="store-status-badge" class="bg-black/60 backdrop-blur-md border border-papi-yellow/40 px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+            <!-- Barra superior: Estado y Domicilio (siempre arriba y en línea) -->
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
+                <div id="store-status-badge" class="bg-black/70 backdrop-blur-md border border-papi-yellow/50 px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
                     <span id="store-status-dot" class="w-2 h-2 rounded-full bg-papi-yellow animate-ping"></span>
                     <span id="store-status-text" class="text-papi-cream">5:30 PM - 11:20 PM</span>
                 </div>
-                <div class="bg-papi-yellow text-papi-dark px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow flex items-center gap-1">
+                <div class="bg-papi-yellow text-papi-dark px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow flex items-center gap-1 shrink-0">
                     <i class="fas fa-motorcycle"></i> Domicilio $1.000
                 </div>
             </div>
 
-            <!-- Logo y Nombre -->
-            <div class="relative z-10 flex flex-col items-center">
-                <!-- Logo circular local (logo.jpg en la misma carpeta del index.html) -->
-                <div id="secret-logo-trigger" class="w-24 h-24 rounded-full bg-gradient-to-b from-papi-yellow to-papi-amber p-1 shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer mb-2 border-4 border-papi-dark">
+            <!-- Logo y Nombre perfectamente centrados -->
+            <div class="relative z-10 flex flex-col items-center justify-center w-full mx-auto">
+                <div id="secret-logo-trigger" class="w-24 h-24 rounded-full bg-gradient-to-b from-papi-yellow to-papi-amber p-1 shadow-[0_8px_30px_rgba(0,0,0,0.65)] cursor-pointer mb-2.5 border-4 border-papi-dark">
                     <div class="w-full h-full rounded-full bg-papi-yellow flex flex-col items-center justify-center leading-none overflow-hidden relative">
                         <img src="logo.jpg" alt="Logo Papi Henry" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                         <div class="hidden flex flex-col items-center justify-center leading-none">
@@ -142,19 +139,19 @@
                         </div>
                     </div>
                 </div>
-                <h1 id="brand-title-display" class="font-display text-4xl sm:text-5xl text-papi-yellow tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.7)] leading-none">
+                <h1 id="brand-title-display" class="font-display text-4xl sm:text-5xl text-papi-yellow tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.85)] leading-none">
                     PAPI HENRY
                 </h1>
-                <p id="brand-tagline-display" class="text-xs sm:text-sm font-bold text-white uppercase tracking-[0.22em] mt-1">
+                <p id="brand-tagline-display" class="text-xs sm:text-sm font-bold text-white uppercase tracking-[0.22em] mt-1 drop-shadow">
                     Comidas Rápidas
                 </p>
-                <p class="text-[11px] text-papi-cream/90 mt-1 flex items-center gap-1">
+                <p class="text-[11px] text-papi-cream mt-1.5 flex items-center justify-center gap-1 drop-shadow">
                     <i class="fas fa-location-dot text-papi-yellow"></i> Cra. 9 # 49-40, Puerto Berrío, Antioquia
                 </p>
             </div>
 
             <!-- Curva inferior -->
-            <div class="absolute bottom-0 left-0 right-0 h-8 bg-papi-dark rounded-t-[2.5rem]"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-7 bg-papi-dark rounded-t-[2.5rem]"></div>
         </header>
 
         <!-- ACCIONES RÁPIDAS Y REDES -->
@@ -405,7 +402,7 @@
         let OWNER_PIN = '1234';
         let KITCHEN_PIN = '5678';
         let selectedInternalRole = 'owner';
-        let selectedCategory = 'todas';
+        let selectedCategory = 'hamburguesas';
         let searchQuery = '';
         let cart = [];
         let dailyOrders = [];
@@ -586,13 +583,11 @@
         // =====================================================================
         function renderCategoryTabs() {
             const tabsEl = document.getElementById('category-tabs');
-            const allTab = `<button onclick="selectCategory('todas')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${selectedCategory === 'todas' ? 'bg-papi-yellow text-papi-dark shadow' : 'bg-papi-card text-gray-300 border border-white/10 hover:border-papi-yellow'}">Todas</button>`;
-            const catTabs = CATEGORIES.map(c => `
+            tabsEl.innerHTML = CATEGORIES.map(c => `
                 <button onclick="selectCategory('${c.id}')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${selectedCategory === c.id ? 'bg-papi-red text-white border border-papi-yellow shadow' : 'bg-papi-card text-gray-300 border border-white/10 hover:border-papi-yellow'}">
                     <i class="fas ${c.icon} text-[11px]"></i> ${c.label}
                 </button>
             `).join('');
-            tabsEl.innerHTML = allTab + catTabs;
         }
 
         function selectCategory(id) {
@@ -605,7 +600,8 @@
             const container = document.getElementById('menu-container');
             const q = searchQuery.trim().toLowerCase();
 
-            const filteredCats = CATEGORIES.filter(c => selectedCategory === 'todas' || c.id === selectedCategory);
+            // Si hay texto en el buscador busca en toda la carta; si no, solo muestra la categoría activa
+            const filteredCats = q ? CATEGORIES : CATEGORIES.filter(c => c.id === selectedCategory);
             let html = '';
 
             filteredCats.forEach(cat => {
