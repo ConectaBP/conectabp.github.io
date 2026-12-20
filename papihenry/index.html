@@ -188,25 +188,29 @@
         <!-- ACCIONES RÁPIDAS Y REDES -->
         <section class="relative z-20 -mt-5 px-4 mb-5">
             <div class="bg-papi-card border border-papi-yellow/25 rounded-2xl p-3 shadow-xl flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-                <a href="https://wa.me/573003389716?text=¡Hola%20Papi%20Henry!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-emerald-600/20 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                <a href="https://wa.me/573003389716?text=¡Hola%20Papi%20Henry!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[60px] bg-emerald-600/20 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/40 rounded-xl py-2 px-1.5 flex flex-col items-center gap-1 transition-all">
                     <i class="fab fa-whatsapp text-lg"></i>
                     <span class="text-[10px] font-bold">WhatsApp</span>
                 </a>
-                <a href="https://www.google.com/maps/search/Cra.%209%20%23%2049-40%2C%20Puerto%20Berr%C3%ADo%2C%20Antioquia%2C%20Colombia/@6.4898,-74.4047,17z?hl=es" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-papi-red/20 hover:bg-papi-red text-red-400 hover:text-white border border-papi-red/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                <a href="https://www.google.com/maps/search/Cra.%209%20%23%2049-40%2C%20Puerto%20Berr%C3%ADo%2C%20Antioquia%2C%20Colombia/@6.4898,-74.4047,17z?hl=es" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[60px] bg-papi-red/20 hover:bg-papi-red text-red-400 hover:text-white border border-papi-red/40 rounded-xl py-2 px-1.5 flex flex-col items-center gap-1 transition-all">
                     <i class="fas fa-location-dot text-lg"></i>
                     <span class="text-[10px] font-bold">Ubicación</span>
                 </a>
-                <a id="social-facebook-link" href="https://web.facebook.com/profile.php?id=100092593945783" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white border border-blue-500/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                <a id="social-facebook-link" href="https://web.facebook.com/profile.php?id=100092593945783" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[60px] bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white border border-blue-500/40 rounded-xl py-2 px-1.5 flex flex-col items-center gap-1 transition-all">
                     <i class="fab fa-facebook-f text-lg"></i>
                     <span class="text-[10px] font-bold">Facebook</span>
                 </a>
-                <a id="social-instagram-link" href="https://www.instagram.com/papihenry2020/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-pink-600/20 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 text-pink-400 hover:text-white border border-pink-500/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                <a id="social-instagram-link" href="https://www.instagram.com/papihenry2020/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[60px] bg-pink-600/20 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 text-pink-400 hover:text-white border border-pink-500/40 rounded-xl py-2 px-1.5 flex flex-col items-center gap-1 transition-all">
                     <i class="fab fa-instagram text-lg"></i>
                     <span class="text-[10px] font-bold">Instagram</span>
                 </a>
-                <button id="share-btn" class="flex-1 min-w-[65px] bg-papi-yellow/15 hover:bg-papi-yellow text-papi-yellow hover:text-black border border-papi-yellow/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                <button id="share-btn" class="flex-1 min-w-[52px] bg-papi-yellow/15 hover:bg-papi-yellow text-papi-yellow hover:text-black border border-papi-yellow/40 rounded-xl py-2 px-1.5 flex flex-col items-center gap-1 transition-all">
                     <i class="fas fa-qrcode text-lg"></i>
                     <span class="text-[10px] font-bold">QR</span>
+                </button>
+                <button id="install-app-btn-top" onclick="triggerInstallApp()" class="flex-1 min-w-[58px] bg-papi-yellow text-papi-dark hover:bg-papi-amber rounded-xl py-2 px-1.5 flex flex-col items-center gap-1 transition-all shadow">
+                    <i class="fas fa-download text-lg"></i>
+                    <span class="text-[10px] font-extrabold">Instalar</span>
                 </button>
             </div>
         </section>
@@ -241,13 +245,13 @@
         <!-- PIE DE PÁGINA -->
         <footer class="bg-[#0e0e0e] border-t border-papi-yellow/20 px-4 py-6 text-center text-xs text-gray-400 space-y-2 pb-24">
             <div class="pt-2 flex justify-center items-center gap-3 flex-wrap">
-                <button id="install-app-btn" class="bg-gradient-to-r from-papi-yellow to-papi-amber text-papi-dark text-[11px] font-extrabold px-4 py-1.5 rounded-full shadow hover:brightness-110 transition-all flex items-center gap-1.5">
+                <button id="install-app-btn" onclick="triggerInstallApp()" class="bg-gradient-to-r from-papi-yellow to-papi-amber text-papi-dark text-[11px] font-extrabold px-4 py-1.5 rounded-full shadow hover:brightness-110 transition-all flex items-center gap-1.5">
                     <i class="fas fa-download"></i> Instalar App
                 </button>
                 <button id="save-contact-btn" class="bg-papi-card hover:bg-papi-yellow hover:text-black text-papi-cream text-[11px] font-bold px-3.5 py-1.5 rounded-full border border-white/10 transition-all">
                     <i class="fas fa-address-book mr-1"></i> Guardar Contacto
                 </button>
-                <button id="discreet-staff-btn" aria-label="Acceso interno" class="w-8 h-8 rounded-full text-gray-600 hover:text-papi-yellow flex items-center justify-center text-xs transition-colors">
+                <button id="discreet-staff-btn" aria-label="Acceso interno" class="hidden w-8 h-8 rounded-full text-gray-600 hover:text-papi-yellow items-center justify-center text-xs transition-colors">
                     <i class="fas fa-key"></i>
                 </button>
             </div>
@@ -373,9 +377,99 @@
                 <button type="button" id="role-select-owner" onclick="selectInternalLoginRole('owner')" class="bg-papi-yellow text-papi-dark font-bold py-2 rounded-lg text-xs uppercase">Dueño</button>
                 <button type="button" id="role-select-kitchen" onclick="selectInternalLoginRole('kitchen')" class="text-gray-300 font-bold py-2 rounded-lg text-xs uppercase">Cocina</button>
             </div>
-            <input type="password" id="owner-pin-input" maxlength="6" inputmode="numeric" placeholder="PIN (1234)" class="w-full bg-papi-dark text-center text-lg tracking-[0.3em] font-bold text-papi-yellow rounded-xl py-3 px-4 border border-white/15 focus:outline-none focus:border-papi-yellow mb-3">
+            <input type="password" id="owner-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" class="w-full bg-papi-dark text-center text-lg tracking-[0.3em] font-bold text-papi-yellow rounded-xl py-3 px-4 border border-white/15 focus:outline-none focus:border-papi-yellow mb-3">
             <button id="verify-role-pin-btn" class="w-full bg-gradient-to-r from-papi-yellow to-papi-amber text-papi-dark font-bold py-3 rounded-xl text-xs uppercase tracking-wider">Ingresar</button>
-            <p class="text-[10px] text-gray-400 mt-2.5">PIN Dueño: <strong>1234</strong> · PIN Cocina: <strong>5678</strong></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP PIN SUPER ADMIN (5 TOQUES EN EL LOGO)                           -->
+    <!-- ===================================================================== -->
+    <div id="superadmin-pin-popup" class="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-[70] hidden p-4">
+        <div class="bg-[#181224] border-2 border-purple-500/60 rounded-3xl p-6 max-w-xs w-full text-center relative text-white shadow-2xl">
+            <button onclick="closePopup('superadmin-pin-popup')" class="absolute top-3 right-4 text-2xl text-gray-400 hover:text-white">&times;</button>
+            <div class="w-14 h-14 bg-gradient-to-tr from-purple-600 to-papi-yellow rounded-2xl flex items-center justify-center text-white mx-auto mb-3 shadow-lg">
+                <i class="fas fa-shield-halved text-2xl"></i>
+            </div>
+            <h3 class="font-display text-2xl text-purple-300 tracking-wider">SUPER ADMIN</h3>
+            <p class="text-[11px] text-gray-400 mb-3">Consola del Creador · Conecta+</p>
+            <input type="password" id="superadmin-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" class="w-full bg-black/60 text-center text-lg tracking-[0.3em] font-bold text-purple-300 rounded-xl py-3 px-4 border border-purple-500/40 focus:outline-none focus:border-purple-400 mb-3">
+            <button id="verify-superadmin-pin-btn" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider shadow">Ingresar</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4: PANEL SUPER ADMIN · CONECTA+ (LICENCIA 1 AÑO - $300.000)     -->
+    <!-- ===================================================================== -->
+    <div id="superadmin-view" class="hidden w-full min-h-screen bg-[#0c0a12] text-white flex flex-col">
+        <header class="bg-[#181224] border-b border-purple-500/40 px-4 py-3 sticky top-0 z-30">
+            <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-display text-xl text-purple-300 tracking-wider">SUPER ADMIN · CONECTA+</h2>
+                    <p class="text-[10px] text-gray-400">Gestión de licencia y módulos · Papi Henry</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="switchMainView('owner')" class="bg-papi-yellow/20 hover:bg-papi-yellow text-papi-yellow hover:text-black border border-papi-yellow/40 px-3 py-1.5 rounded-xl text-xs font-bold uppercase">Dueño</button>
+                    <button onclick="switchMainView('kitchen')" class="bg-papi-red/20 hover:bg-papi-red text-red-400 hover:text-white border border-papi-red/40 px-3 py-1.5 rounded-xl text-xs font-bold uppercase">Cocina</button>
+                    <button onclick="switchMainView('customer')" class="bg-white/10 hover:bg-white hover:text-black px-3 py-1.5 rounded-xl text-xs font-bold uppercase">Salir</button>
+                </div>
+            </div>
+        </header>
+        <main class="max-w-4xl w-full mx-auto p-4 space-y-4">
+            <!-- Resumen de Licencia Anual -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-[#181224] border border-emerald-500/40 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Estado Licencia</p>
+                    <p id="sa-license-status-badge" class="font-display text-2xl text-emerald-400 mt-1">ACTIVA</p>
+                </div>
+                <div class="bg-[#181224] border border-purple-500/40 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Duración</p>
+                    <p class="font-display text-2xl text-purple-300 mt-1">1 AÑO</p>
+                </div>
+                <div class="bg-[#181224] border border-papi-yellow/40 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Valor Anual</p>
+                    <p class="font-display text-2xl text-papi-yellow mt-1">$300.000</p>
+                </div>
+            </div>
+
+            <!-- Control de Licencia -->
+            <div class="bg-[#181224] border border-purple-500/30 rounded-2xl p-5 space-y-3">
+                <h3 class="font-display text-lg text-purple-300 tracking-wider">CONTROL DEL SERVICIO</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Estado de la tarjeta digital</label>
+                        <select id="sa-status-select" onchange="updateLicenseStatus(this.value)" class="w-full bg-black/50 text-white rounded-xl px-3 py-2.5 border border-purple-500/40">
+                            <option value="active">Activa (Operando normal)</option>
+                            <option value="maintenance">En mantenimiento</option>
+                            <option value="suspended">Suspendida (Corte por pago)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Vencimiento</label>
+                        <input type="text" value="1 año desde activación ($300.000 COP)" readonly class="w-full bg-black/50 text-papi-yellow font-semibold rounded-xl px-3 py-2.5 border border-white/10">
+                    </div>
+                </div>
+                <div class="pt-2 space-y-2 text-xs">
+                    <label class="flex items-center justify-between bg-black/40 p-3 rounded-xl border border-white/10 cursor-pointer">
+                        <span>Mostrar botón de acceso interno (llavecita) al cliente</span>
+                        <input type="checkbox" id="sa-toggle-key-btn" onchange="toggleStaffKeyButton(this.checked)" class="w-4 h-4 accent-purple-500">
+                    </label>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PANTALLA DE BLOQUEO POR LICENCIA -->
+    <div id="license-lock-overlay" class="fixed inset-0 bg-[#0c0a12]/95 backdrop-blur-lg z-[65] hidden flex items-center justify-center p-6 text-center text-white">
+        <div class="max-w-sm w-full bg-[#181224] border border-purple-500/40 rounded-3xl p-7 space-y-4">
+            <div id="secret-lock-logo" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 to-papi-red flex items-center justify-center text-white text-2xl cursor-pointer">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3 id="lock-title" class="font-display text-2xl text-papi-yellow">SERVICIO SUSPENDIDO</h3>
+            <p id="lock-message" class="text-xs text-gray-300">Contacta a Conecta+ para reactivar la tarjeta digital de Papi Henry.</p>
+            <a href="https://wa.me/573125749480" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-500 text-black font-bold text-xs px-5 py-3 rounded-xl uppercase">
+                <i class="fab fa-whatsapp text-base"></i> Contactar Conecta+
+            </a>
         </div>
     </div>
 
@@ -444,11 +538,14 @@
             deliveryFee: 1000,
             scheduleText: '5:30 PM - 11:20 PM',
             openMinutes: 17 * 60 + 30,  // 17:30
-            closeMinutes: 23 * 60 + 20  // 23:20
+            closeMinutes: 23 * 60 + 20, // 23:20
+            licenseStatus: 'active'
         };
 
         let OWNER_PIN = '1234';
-        let KITCHEN_PIN = '5678';
+        let KITCHEN_PIN = '1234';
+        let SUPERADMIN_PIN = '1234';
+        let deferredInstallPrompt = null;
         let selectedInternalRole = 'owner';
         let selectedCategory = 'hamburguesas';
         let searchQuery = '';
@@ -626,6 +723,19 @@
             showToast('Enlace copiado');
         }
 
+        async function triggerInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('¡Instalando Papi Henry!');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                showToast('Ya está instalada o usa "Agregar a inicio" en tu navegador');
+            }
+        }
+
         // =====================================================================
         // RENDER CATEGORÍAS Y CARTA
         // =====================================================================
@@ -656,17 +766,10 @@
             document.getElementById('menu-container')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        function selectCategory(id) {
-            selectedCategory = id;
-            renderCategoryTabs();
-            renderMenu();
-        }
-
         function renderMenu() {
             const container = document.getElementById('menu-container');
             const q = searchQuery.trim().toLowerCase();
 
-            // Si hay texto en el buscador busca en toda la carta; si no, solo muestra la categoría activa
             const filteredCats = q ? CATEGORIES : CATEGORIES.filter(c => c.id === selectedCategory);
             let html = '';
 
@@ -766,14 +869,46 @@
         }
 
         // =====================================================================
-        // VISTAS INTERNAS (DUEÑO Y COCINA)
+        // VISTAS INTERNAS (DUEÑO, COCINA Y SUPER ADMIN)
         // =====================================================================
         function switchMainView(view) {
-            ['customer-view', 'owner-view', 'kitchen-view'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+            ['customer-view', 'owner-view', 'kitchen-view', 'superadmin-view'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
             if (view === 'owner') { document.getElementById('owner-view').classList.remove('hidden'); renderOwner(); }
             else if (view === 'kitchen') { document.getElementById('kitchen-view').classList.remove('hidden'); renderKitchen(); }
+            else if (view === 'superadmin') { document.getElementById('superadmin-view').classList.remove('hidden'); }
             else document.getElementById('customer-view').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateLicenseStatus(status) {
+            APP_CONFIG.licenseStatus = status;
+            const badge = document.getElementById('sa-license-status-badge');
+            const overlay = document.getElementById('license-lock-overlay');
+            const title = document.getElementById('lock-title');
+            const msg = document.getElementById('lock-message');
+
+            if (status === 'active') {
+                if (badge) { badge.textContent = 'ACTIVA'; badge.className = 'font-display text-2xl text-emerald-400 mt-1'; }
+                overlay?.classList.add('hidden');
+            } else if (status === 'maintenance') {
+                if (badge) { badge.textContent = 'MANTENIMIENTO'; badge.className = 'font-display text-2xl text-papi-yellow mt-1'; }
+                overlay?.classList.remove('hidden');
+                if (title) title.textContent = 'EN MANTENIMIENTO';
+                if (msg) msg.textContent = 'Estamos realizando mejoras en Papi Henry. Vuelve en unos minutos.';
+            } else {
+                if (badge) { badge.textContent = 'SUSPENDIDA'; badge.className = 'font-display text-2xl text-red-400 mt-1'; }
+                overlay?.classList.remove('hidden');
+                if (title) title.textContent = 'SERVICIO SUSPENDIDO';
+                if (msg) msg.textContent = 'Contacta a Conecta+ para reactivar la tarjeta digital de Papi Henry.';
+            }
+            showToast('Estado de licencia actualizado');
+        }
+
+        function toggleStaffKeyButton(show) {
+            const btn = document.getElementById('discreet-staff-btn');
+            if (!btn) return;
+            if (show) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+            else { btn.classList.add('hidden'); btn.classList.remove('flex'); }
         }
 
         function selectInternalLoginRole(role) {
@@ -953,32 +1088,46 @@
             });
 
             // Instalación directa de la App (PWA)
-            let deferredInstallPrompt = null;
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredInstallPrompt = e;
             });
 
-            document.getElementById('install-app-btn')?.addEventListener('click', async () => {
-                if (deferredInstallPrompt) {
-                    deferredInstallPrompt.prompt();
-                    const { outcome } = await deferredInstallPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        showToast('¡Instalando Papi Henry!');
-                    }
-                    deferredInstallPrompt = null;
-                } else {
-                    showToast('Ya está instalada o usa "Agregar a inicio" en tu navegador');
-                }
-            });
-
-            // Acceso interno
-            document.getElementById('discreet-staff-btn').addEventListener('click', () => openPopup('owner-pin-popup'));
-            document.getElementById('verify-role-pin-btn').addEventListener('click', () => {
+            // Acceso interno (Dueño / Cocina)
+            document.getElementById('discreet-staff-btn')?.addEventListener('click', () => openPopup('owner-pin-popup'));
+            document.getElementById('verify-role-pin-btn')?.addEventListener('click', () => {
                 const pin = document.getElementById('owner-pin-input').value.trim();
                 const expected = selectedInternalRole === 'kitchen' ? KITCHEN_PIN : OWNER_PIN;
                 if (pin === expected) { closePopup('owner-pin-popup'); switchMainView(selectedInternalRole); }
                 else showToast('PIN incorrecto');
+            });
+
+            // Acceso Super Admin (5 toques en el logo)
+            let saTapCount = 0;
+            let saTapTimer = null;
+            const handleSecretTap = () => {
+                saTapCount++;
+                clearTimeout(saTapTimer);
+                if (saTapCount >= 5) {
+                    saTapCount = 0;
+                    document.getElementById('superadmin-pin-input').value = '';
+                    openPopup('superadmin-pin-popup');
+                } else {
+                    saTapTimer = setTimeout(() => { saTapCount = 0; }, 1500);
+                }
+            };
+            document.getElementById('secret-logo-trigger')?.addEventListener('click', handleSecretTap);
+            document.getElementById('secret-lock-logo')?.addEventListener('click', handleSecretTap);
+
+            document.getElementById('verify-superadmin-pin-btn')?.addEventListener('click', () => {
+                const pin = document.getElementById('superadmin-pin-input').value.trim();
+                if (pin === SUPERADMIN_PIN) {
+                    closePopup('superadmin-pin-popup');
+                    document.getElementById('license-lock-overlay')?.classList.add('hidden');
+                    switchMainView('superadmin');
+                } else {
+                    showToast('PIN incorrecto');
+                }
             });
         });
     </script>
