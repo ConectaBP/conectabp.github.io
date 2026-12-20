@@ -28,6 +28,8 @@
 
     <meta property="og:title" content="Papi Henry - Comidas Rápidas">
     <meta property="og:description" content="¡El mejor sabor de Puerto Berrío! Hamburguesas, Salchipapas, Salchipollos, Choripapas, Chuzos, Perros, Mandingas, Carnes, Picadas y más. Domicilio $1.000.">
+    <meta property="og:url" content="https://soyconectaplus.com/papihenry/">
+    <meta property="og:image" content="https://soyconectaplus.com/papihenry/logo.jpg">
     <meta property="og:type" content="website">
 
     <title>Papi Henry - Comidas Rápidas | Puerto Berrío</title>
@@ -109,6 +111,10 @@
 
         <!-- HERO HEADER CON ESTILO PROPIO (ROJO & AMARILLO) -->
         <header class="relative bg-gradient-to-br from-papi-red via-papi-darkred to-[#2a0406] px-5 pt-5 pb-14 text-center overflow-hidden">
+            <!-- Foto de portada local (portada.jpg en la misma carpeta del index.html) -->
+            <img src="portada.jpg" alt="Portada Papi Henry" class="absolute inset-0 w-full h-full object-cover object-center opacity-45 pointer-events-none" onerror="this.style.display='none'">
+            <!-- Capa degradada oscura para asegurar lectura del título y el logo -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-papi-darkred/55 to-[#141414]/90 pointer-events-none"></div>
             <!-- Rayos decorativos sutiles -->
             <div class="absolute inset-0 opacity-15 pointer-events-none" style="background: repeating-conic-gradient(from 0deg at 50% 45%, #FFC107 0deg 10deg, transparent 10deg 20deg);"></div>
 
@@ -125,12 +131,15 @@
 
             <!-- Logo y Nombre -->
             <div class="relative z-10 flex flex-col items-center">
-                <!-- Logo SVG/Emblema circular con fallback a imagen -->
+                <!-- Logo circular local (logo.jpg en la misma carpeta del index.html) -->
                 <div id="secret-logo-trigger" class="w-24 h-24 rounded-full bg-gradient-to-b from-papi-yellow to-papi-amber p-1 shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer mb-2 border-4 border-papi-dark">
                     <div class="w-full h-full rounded-full bg-papi-yellow flex flex-col items-center justify-center leading-none overflow-hidden relative">
-                        <i class="fas fa-burger text-papi-red text-3xl mb-0.5 drop-shadow"></i>
-                        <span class="font-display text-papi-dark text-xs tracking-wider">PAPI</span>
-                        <span class="font-display text-papi-red text-[11px] -mt-0.5">HENRY</span>
+                        <img src="logo.jpg" alt="Logo Papi Henry" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden flex flex-col items-center justify-center leading-none">
+                            <i class="fas fa-burger text-papi-red text-3xl mb-0.5 drop-shadow"></i>
+                            <span class="font-display text-papi-dark text-xs tracking-wider">PAPI</span>
+                            <span class="font-display text-papi-red text-[11px] -mt-0.5">HENRY</span>
+                        </div>
                     </div>
                 </div>
                 <h1 id="brand-title-display" class="font-display text-4xl sm:text-5xl text-papi-yellow tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.7)] leading-none">
@@ -863,7 +872,7 @@
             });
 
             // QR / Compartir
-            const shareUrl = window.location.href.startsWith('http') ? window.location.href : 'https://www.instagram.com/papihenry2020/';
+            const shareUrl = window.location.href.startsWith('http') ? window.location.href : 'https://soyconectaplus.com/papihenry/';
             const shareInput = document.getElementById('share-url');
             shareInput.value = shareUrl;
             shareInput.addEventListener('click', () => copyTextFallback(shareUrl));
