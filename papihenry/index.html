@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Protección de interfaz -->
+    <script>
+        (function() {
+            const isEditable = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+            window.addEventListener('contextmenu', function(e) {
+                if (!isEditable(e.target)) { e.preventDefault(); e.stopPropagation(); return false; }
+            }, true);
+            window.addEventListener('keydown', function(e) {
+                const key = (e.key || '').toLowerCase();
+                if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i','j','c','u'].includes(key)) || (e.ctrlKey && ['u','s','p'].includes(key))) {
+                    e.preventDefault(); e.stopPropagation(); return false;
+                }
+            }, true);
+        })();
+    </script>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#E31E24">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Papi Henry">
+
+    <meta property="og:title" content="Papi Henry - Comidas Rápidas">
+    <meta property="og:description" content="¡El mejor sabor de Puerto Berrío! Hamburguesas, Salchipapas, Salchipollos, Choripapas, Chuzos, Perros, Mandingas, Carnes, Picadas y más. Domicilio $1.000.">
+    <meta property="og:type" content="website">
+
+    <title>Papi Henry - Comidas Rápidas | Puerto Berrío</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        papi: {
+                            red: '#E31E24',       /* Rojo vibrante del logo */
+                            darkred: '#9B0C10',   /* Rojo profundo */
+                            yellow: '#FFC107',    /* Amarillo dorado del logo */
+                            amber: '#FF9800',     /* Naranja cálido */
+                            dark: '#141414',      /* Fondo carbón */
+                            card: '#1F1F1F',      /* Tarjetas */
+                            cream: '#FFF5E1'      /* Texto cálido */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts: 'Bebas Neue' / 'Anton' para impacto y 'Poppins' para lectura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111111;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        input, textarea, select { -webkit-user-select: text; user-select: text; }
+        .font-display { font-family: 'Anton', sans-serif; letter-spacing: 0.04em; }
+
+        /* Patrón sutil de cuadrícula urbana en el fondo */
+        .bg-papi-pattern {
+            background-color: #141414;
+            background-image: radial-gradient(rgba(255, 193, 7, 0.08) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        /* Animación de pulso para botón de pedido */
+        .pulse-papi {
+            animation: pulsePapi 2.2s infinite;
+        }
+        @keyframes pulsePapi {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 30, 36, 0.7); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(255, 193, 7, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 30, 36, 0); }
+        }
+
+        /* Scrollbar personalizado */
+        .papi-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .papi-scroll::-webkit-scrollbar-track { background: #141414; }
+        .papi-scroll::-webkit-scrollbar-thumb { background: #FFC107; border-radius: 10px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#0d0d0d] md:py-6 md:px-4 min-h-screen flex items-start justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: APP CLIENTE - PAPI HENRY COMIDAS RÁPIDAS                     -->
+    <!-- ===================================================================== -->
+    <div id="customer-view" class="w-full max-w-2xl bg-papi-pattern md:rounded-3xl md:shadow-[0_25px_70px_rgba(0,0,0,0.9)] md:border-2 md:border-papi-yellow/30 min-h-screen md:min-h-0 overflow-hidden relative text-white">
+
+        <!-- HERO HEADER CON ESTILO PROPIO (ROJO & AMARILLO) -->
+        <header class="relative bg-gradient-to-br from-papi-red via-papi-darkred to-[#2a0406] px-5 pt-5 pb-14 text-center overflow-hidden">
+            <!-- Rayos decorativos sutiles -->
+            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background: repeating-conic-gradient(from 0deg at 50% 45%, #FFC107 0deg 10deg, transparent 10deg 20deg);"></div>
+
+            <!-- Barra superior: Estado y Domicilio -->
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-4">
+                <div id="store-status-badge" class="bg-black/60 backdrop-blur-md border border-papi-yellow/40 px-3 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+                    <span id="store-status-dot" class="w-2 h-2 rounded-full bg-papi-yellow animate-ping"></span>
+                    <span id="store-status-text" class="text-papi-cream">5:30 PM - 11:20 PM</span>
+                </div>
+                <div class="bg-papi-yellow text-papi-dark px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow flex items-center gap-1">
+                    <i class="fas fa-motorcycle"></i> Domicilio $1.000
+                </div>
+            </div>
+
+            <!-- Logo y Nombre -->
+            <div class="relative z-10 flex flex-col items-center">
+                <!-- Logo SVG/Emblema circular con fallback a imagen -->
+                <div id="secret-logo-trigger" class="w-24 h-24 rounded-full bg-gradient-to-b from-papi-yellow to-papi-amber p-1 shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer mb-2 border-4 border-papi-dark">
+                    <div class="w-full h-full rounded-full bg-papi-yellow flex flex-col items-center justify-center leading-none overflow-hidden relative">
+                        <i class="fas fa-burger text-papi-red text-3xl mb-0.5 drop-shadow"></i>
+                        <span class="font-display text-papi-dark text-xs tracking-wider">PAPI</span>
+                        <span class="font-display text-papi-red text-[11px] -mt-0.5">HENRY</span>
+                    </div>
+                </div>
+                <h1 id="brand-title-display" class="font-display text-4xl sm:text-5xl text-papi-yellow tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.7)] leading-none">
+                    PAPI HENRY
+                </h1>
+                <p id="brand-tagline-display" class="text-xs sm:text-sm font-bold text-white uppercase tracking-[0.22em] mt-1">
+                    Comidas Rápidas
+                </p>
+                <p class="text-[11px] text-papi-cream/90 mt-1 flex items-center gap-1">
+                    <i class="fas fa-location-dot text-papi-yellow"></i> Cra. 9 # 49-40, Puerto Berrío, Antioquia
+                </p>
+            </div>
+
+            <!-- Curva inferior -->
+            <div class="absolute bottom-0 left-0 right-0 h-8 bg-papi-dark rounded-t-[2.5rem]"></div>
+        </header>
+
+        <!-- ACCIONES RÁPIDAS Y REDES -->
+        <section class="relative z-20 -mt-5 px-4 mb-5">
+            <div class="bg-papi-card border border-papi-yellow/25 rounded-2xl p-3 shadow-xl flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+                <a href="https://wa.me/573003389716?text=¡Hola%20Papi%20Henry!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-emerald-600/20 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span class="text-[10px] font-bold">WhatsApp</span>
+                </a>
+                <a href="https://www.google.com/maps/search/Cra.%209%20%23%2049-40%2C%20Puerto%20Berr%C3%ADo%2C%20Antioquia%2C%20Colombia/@6.4898,-74.4047,17z?hl=es" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-papi-red/20 hover:bg-papi-red text-red-400 hover:text-white border border-papi-red/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                    <i class="fas fa-location-dot text-lg"></i>
+                    <span class="text-[10px] font-bold">Ubicación</span>
+                </a>
+                <a id="social-facebook-link" href="https://web.facebook.com/profile.php?id=100092593945783" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white border border-blue-500/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                    <span class="text-[10px] font-bold">Facebook</span>
+                </a>
+                <a id="social-instagram-link" href="https://www.instagram.com/papihenry2020/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[70px] bg-pink-600/20 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 text-pink-400 hover:text-white border border-pink-500/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                    <i class="fab fa-instagram text-lg"></i>
+                    <span class="text-[10px] font-bold">Instagram</span>
+                </a>
+                <button id="share-btn" class="flex-1 min-w-[65px] bg-papi-yellow/15 hover:bg-papi-yellow text-papi-yellow hover:text-black border border-papi-yellow/40 rounded-xl py-2 px-2 flex flex-col items-center gap-1 transition-all">
+                    <i class="fas fa-qrcode text-lg"></i>
+                    <span class="text-[10px] font-bold">QR</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- BUSCADOR Y FILTRO DE CATEGORÍAS -->
+        <section class="px-4 space-y-3 mb-4">
+            <div class="relative">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-papi-yellow text-sm"></i>
+                <input id="menu-search-input" type="text" placeholder="Buscar hamburguesa, salchipapa, chuzo, bebida..." class="w-full bg-papi-card text-white text-xs sm:text-sm rounded-2xl pl-10 pr-4 py-3 border border-white/10 focus:outline-none focus:border-papi-yellow transition-colors">
+            </div>
+
+            <!-- Pestañas de Categorías (Todas + las 14 categorías exactas de la carta) -->
+            <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Se genera por JS -->
+            </div>
+        </section>
+
+        <!-- CATÁLOGO COMPLETO -->
+        <main id="menu-container" class="px-4 pb-28 space-y-6">
+            <!-- Se renderiza dinámicamente con todas las categorías y productos exactos -->
+        </main>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="bg-[#0e0e0e] border-t border-papi-yellow/20 px-4 py-6 text-center text-xs text-gray-400 space-y-2 pb-24">
+            <p class="font-bold text-papi-yellow uppercase tracking-wider">Papi Henry Comidas Rápidas</p>
+            <p><i class="fas fa-clock text-papi-red mr-1"></i> Abierto todos los días: 5:30 PM a 11:20 PM</p>
+            <p><i class="fab fa-whatsapp text-emerald-400 mr-1"></i> Domicilios Solo WhatsApp: <strong class="text-white">300 338 9716</strong> · Valor Domicilio: <strong class="text-papi-yellow">$1.000</strong></p>
+            <div class="pt-2 flex justify-center items-center gap-3">
+                <button id="save-contact-btn" class="bg-papi-card hover:bg-papi-yellow hover:text-black text-papi-cream text-[11px] font-bold px-3.5 py-1.5 rounded-full border border-white/10 transition-all">
+                    <i class="fas fa-address-book mr-1"></i> Guardar Contacto
+                </button>
+                <button id="discreet-staff-btn" aria-label="Acceso interno" class="w-8 h-8 rounded-full text-gray-600 hover:text-papi-yellow flex items-center justify-center text-xs transition-colors">
+                    <i class="fas fa-key"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- BARRA FLOTANTE DE PEDIDO / CARRITO -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40">
+            <button id="floating-cart-btn" class="w-full bg-gradient-to-r from-papi-red via-papi-red to-papi-darkred hover:brightness-110 text-white font-bold py-3.5 px-5 rounded-2xl shadow-[0_10px_30px_rgba(227,30,36,0.55)] border-2 border-papi-yellow flex items-center justify-between transition-all pulse-papi">
+                <span class="flex items-center gap-2.5">
+                    <span class="bg-papi-yellow text-papi-dark text-xs font-extrabold w-7 h-7 rounded-lg flex items-center justify-center cart-badge">0</span>
+                    <span class="font-display text-lg tracking-wider">VER MI PEDIDO</span>
+                </span>
+                <span id="floating-cart-total" class="font-display text-xl text-papi-yellow">$0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 bg-papi-yellow text-papi-dark px-5 py-2.5 rounded-full shadow-2xl z-[80] text-xs font-extrabold transition-all duration-300 opacity-0 pointer-events-none translate-y-[-20px] flex items-center gap-2 border-2 border-papi-dark">
+        <i class="fas fa-check-circle text-papi-red text-base"></i> <span id="toast-msg">Listo</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP CARRITO Y ENVÍO POR WHATSAPP                                    -->
+    <!-- ===================================================================== -->
+    <div id="cart-popup" class="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-papi-card border-2 border-papi-yellow/50 rounded-3xl shadow-2xl p-5 max-w-md w-full text-white flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-3 shrink-0">
+                <h3 class="font-display text-2xl text-papi-yellow tracking-wider flex items-center gap-2">
+                    <i class="fas fa-shopping-bag text-papi-red"></i> TU PEDIDO
+                </h3>
+                <button onclick="closePopup('cart-popup')" class="text-2xl text-gray-400 hover:text-white w-8 h-8 rounded-full bg-black/50 flex items-center justify-center">&times;</button>
+            </div>
+
+            <div class="overflow-y-auto papi-scroll flex-grow pr-1 space-y-4 mb-3">
+                <div id="cart-items" class="space-y-2"></div>
+
+                <div class="bg-black/40 p-3.5 rounded-2xl border border-white/10 space-y-3">
+                    <p class="text-xs font-bold text-papi-yellow uppercase tracking-wider">Datos de Entrega</p>
+                    <div>
+                        <label for="customer-name" class="block text-[11px] text-papi-cream mb-1">Nombre *</label>
+                        <input type="text" id="customer-name" placeholder="Tu nombre completo" class="w-full bg-papi-dark text-white text-xs rounded-xl px-3 py-2.5 border border-white/15 focus:outline-none focus:border-papi-yellow">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="delivery-type" class="block text-[11px] text-papi-cream mb-1">Entrega</label>
+                            <select id="delivery-type" class="w-full bg-papi-dark text-white text-xs rounded-xl px-2.5 py-2.5 border border-white/15 focus:outline-none focus:border-papi-yellow">
+                                <option value="Domicilio">Domicilio (+$1.000)</option>
+                                <option value="Recoger en local">Recoger en local ($0)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="payment-method" class="block text-[11px] text-papi-cream mb-1">Pago</label>
+                            <select id="payment-method" class="w-full bg-papi-dark text-white text-xs rounded-xl px-2.5 py-2.5 border border-white/15 focus:outline-none focus:border-papi-yellow">
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="address-wrapper">
+                        <label for="customer-address" class="block text-[11px] text-papi-cream mb-1">Dirección y Barrio *</label>
+                        <input type="text" id="customer-address" placeholder="Ej: Cra 9 # 49-40, Barrio..." class="w-full bg-papi-dark text-white text-xs rounded-xl px-3 py-2.5 border border-white/15 focus:outline-none focus:border-papi-yellow">
+                    </div>
+                    <div>
+                        <label for="customer-notes" class="block text-[11px] text-papi-cream mb-1">Notas (opcional)</label>
+                        <input type="text" id="customer-notes" placeholder="Sin cebolla, salsas aparte, cambio de billete..." class="w-full bg-papi-dark text-white text-xs rounded-xl px-3 py-2.5 border border-white/15 focus:outline-none focus:border-papi-yellow">
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-3 shrink-0 space-y-2.5">
+                <div class="flex justify-between items-center text-xs text-gray-300 px-1">
+                    <span>Subtotal productos</span>
+                    <span id="cart-subtotal">$0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs text-gray-300 px-1">
+                    <span>Domicilio</span>
+                    <span id="cart-delivery-fee">$1.000</span>
+                </div>
+                <div class="flex justify-between items-center px-1">
+                    <span class="text-xs font-bold uppercase text-papi-cream">Total a pagar</span>
+                    <span id="cart-total" class="font-display text-2xl text-papi-yellow">$0</span>
+                </div>
+                <button id="send-whatsapp-btn" class="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-white font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-lg uppercase tracking-wide">
+                    <i class="fab fa-whatsapp text-lg"></i> Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP COMPARTIR / QR                                                  -->
+    <!-- ===================================================================== -->
+    <div id="share-popup" class="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-papi-card border-2 border-papi-yellow/50 rounded-3xl p-6 max-w-xs w-full text-center relative text-white">
+            <button onclick="closePopup('share-popup')" class="absolute top-3 right-4 text-2xl text-gray-400 hover:text-white">&times;</button>
+            <h3 class="font-display text-2xl text-papi-yellow tracking-wider mb-1">COMPARTE LA CARTA</h3>
+            <p class="text-xs text-papi-cream/80 mb-4">Escanea el QR para abrir Papi Henry</p>
+            <div id="qrcode-container" class="flex justify-center mb-4 bg-white p-3 rounded-2xl mx-auto w-max border-2 border-papi-yellow"></div>
+            <input type="text" id="share-url" class="w-full bg-papi-dark text-papi-cream text-center rounded-xl p-2.5 border border-white/15 text-xs cursor-pointer" readonly>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP PIN DE ACCESO INTERNO (DUEÑO / COCINA)                          -->
+    <!-- ===================================================================== -->
+    <div id="owner-pin-popup" class="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-[60] hidden p-4">
+        <div class="bg-papi-card border-2 border-papi-yellow/40 rounded-3xl p-6 max-w-xs w-full text-center relative text-white">
+            <button onclick="closePopup('owner-pin-popup')" class="absolute top-3 right-4 text-2xl text-gray-400 hover:text-white">&times;</button>
+            <div class="w-14 h-14 bg-gradient-to-tr from-papi-red to-papi-yellow rounded-2xl flex items-center justify-center text-papi-dark mx-auto mb-3 shadow-lg">
+                <i class="fas fa-lock text-2xl"></i>
+            </div>
+            <h3 class="font-display text-2xl text-papi-yellow tracking-wider">ACCESO PERSONAL</h3>
+            <div class="grid grid-cols-2 gap-1.5 bg-papi-dark p-1 rounded-xl border border-white/10 my-3">
+                <button type="button" id="role-select-owner" onclick="selectInternalLoginRole('owner')" class="bg-papi-yellow text-papi-dark font-bold py-2 rounded-lg text-xs uppercase">Dueño</button>
+                <button type="button" id="role-select-kitchen" onclick="selectInternalLoginRole('kitchen')" class="text-gray-300 font-bold py-2 rounded-lg text-xs uppercase">Cocina</button>
+            </div>
+            <input type="password" id="owner-pin-input" maxlength="6" inputmode="numeric" placeholder="PIN (1234)" class="w-full bg-papi-dark text-center text-lg tracking-[0.3em] font-bold text-papi-yellow rounded-xl py-3 px-4 border border-white/15 focus:outline-none focus:border-papi-yellow mb-3">
+            <button id="verify-role-pin-btn" class="w-full bg-gradient-to-r from-papi-yellow to-papi-amber text-papi-dark font-bold py-3 rounded-xl text-xs uppercase tracking-wider">Ingresar</button>
+            <p class="text-[10px] text-gray-400 mt-2.5">PIN Dueño: <strong>1234</strong> · PIN Cocina: <strong>5678</strong></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: MODO DUEÑO                                                   -->
+    <!-- ===================================================================== -->
+    <div id="owner-view" class="hidden w-full min-h-screen bg-[#0c0c0c] text-white flex flex-col">
+        <header class="bg-papi-card border-b border-papi-yellow/30 px-4 py-3 sticky top-0 z-30">
+            <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <h2 class="font-display text-xl text-papi-yellow tracking-wider">MODO DUEÑO · PAPI HENRY</h2>
+                <div class="flex gap-2">
+                    <button onclick="switchMainView('kitchen')" class="bg-papi-red/20 hover:bg-papi-red text-red-400 hover:text-white border border-papi-red/40 px-3 py-1.5 rounded-xl text-xs font-bold uppercase">Cocina</button>
+                    <button onclick="switchMainView('customer')" class="bg-white/10 hover:bg-white hover:text-black text-white px-3 py-1.5 rounded-xl text-xs font-bold uppercase">Ver Carta</button>
+                </div>
+            </div>
+        </header>
+        <main class="max-w-5xl w-full mx-auto p-4 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-papi-card border border-papi-yellow/30 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Ventas Hoy</p>
+                    <p id="stat-total-sales" class="font-display text-2xl text-papi-yellow mt-1">$0</p>
+                </div>
+                <div class="bg-papi-card border border-emerald-500/30 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Pedidos Totales</p>
+                    <p id="stat-total-orders" class="font-display text-2xl text-white mt-1">0</p>
+                </div>
+                <div class="bg-papi-card border border-papi-red/30 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Activos</p>
+                    <p id="stat-active-orders" class="font-display text-2xl text-papi-red mt-1">0</p>
+                </div>
+                <div class="bg-papi-card border border-white/15 rounded-2xl p-4">
+                    <p class="text-[11px] text-gray-400 uppercase">Listos</p>
+                    <p id="stat-completed-orders" class="font-display text-2xl text-emerald-400 mt-1">0</p>
+                </div>
+            </div>
+            <div id="owner-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: COCINA (KDS)                                                 -->
+    <!-- ===================================================================== -->
+    <div id="kitchen-view" class="hidden w-full min-h-screen bg-[#080808] text-white flex flex-col">
+        <header class="bg-papi-card border-b-2 border-papi-red px-4 py-3 sticky top-0 z-30">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <h2 class="font-display text-xl text-white tracking-wider flex items-center gap-2">
+                    <i class="fas fa-fire-burner text-papi-red"></i> COCINA PAPI HENRY
+                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full font-sans font-bold">EN VIVO</span>
+                </h2>
+                <button onclick="switchMainView('customer')" class="bg-white/10 hover:bg-white hover:text-black px-3 py-1.5 rounded-xl text-xs font-bold uppercase">Salir</button>
+            </div>
+        </header>
+        <main class="max-w-6xl w-full mx-auto p-4">
+            <div id="kitchen-tickets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </main>
+    </div>
+
+    <script>
+        // =====================================================================
+        // CONFIGURACIÓN REAL DE PAPI HENRY COMIDAS RÁPIDAS
+        // =====================================================================
+        const APP_CONFIG = {
+            storeName: 'Papi Henry',
+            storeTagline: 'Comidas Rápidas',
+            whatsappNumber: '573003389716',
+            deliveryFee: 1000,
+            scheduleText: '5:30 PM - 11:20 PM',
+            openMinutes: 17 * 60 + 30,  // 17:30
+            closeMinutes: 23 * 60 + 20  // 23:20
+        };
+
+        let OWNER_PIN = '1234';
+        let KITCHEN_PIN = '5678';
+        let selectedInternalRole = 'owner';
+        let selectedCategory = 'todas';
+        let searchQuery = '';
+        let cart = [];
+        let dailyOrders = [];
+        let nextOrderNumber = 101;
+
+        // =====================================================================
+        // CARTA EXACTA DE PAPI HENRY (SIN CAMBIAR NOMBRES NI PRECIOS)
+        // =====================================================================
+        const CATEGORIES = [
+            { id: 'hamburguesas', label: 'Hamburguesas', icon: 'fa-burger', note: 'Todas acompañadas de papas fritas' },
+            { id: 'salchipapas', label: 'Salchipapas', icon: 'fa-utensils', note: '' },
+            { id: 'salchipollos', label: 'Salchipollos', icon: 'fa-drumstick-bite', note: '' },
+            { id: 'choripapas', label: 'Choripapas', icon: 'fa-bacon', note: '' },
+            { id: 'chuzos', label: 'Chuzos', icon: 'fa-fire-burner', note: 'Todos con papa al vapor, ensalada de repollo y arepa.' },
+            { id: 'perros', label: 'Perros', icon: 'fa-hotdog', note: '' },
+            { id: 'mandingas', label: 'Mandingas', icon: 'fa-bowl-food', note: '' },
+            { id: 'carnes', label: 'Carnes', icon: 'fa-steak', note: 'Todos acompañados de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'filete_pollo', label: 'Filete de Pollo', icon: 'fa-drumstick-bite', note: '' },
+            { id: 'arepas_patacones', label: 'Arepas y Patacones', icon: 'fa-circle', note: '' },
+            { id: 'maicitos', label: 'Maicitos', icon: 'fa-seedling', note: '' },
+            { id: 'picadas', label: 'Picadas', icon: 'fa-plate-wheat', note: '' },
+            { id: 'adiciones', label: 'Adiciones', icon: 'fa-plus-circle', note: '' },
+            { id: 'bebidas', label: 'Bebidas', icon: 'fa-bottle-droplet', note: '' }
+        ];
+
+        const MENU_ITEMS = [
+            // HAMBURGUESAS
+            { id: 'ham-1', cat: 'hamburguesas', name: 'CLÁSICA', price: 19000, desc: 'Lechuga, cebolla caramelizada, tomate, tocineta, doble queso mozzarella' },
+            { id: 'ham-2', cat: 'hamburguesas', name: 'ESPECIAL DE RES', price: 19000, desc: '' },
+            { id: 'ham-3', cat: 'hamburguesas', name: 'ESPECIAL DE POLLO', price: 19000, desc: 'Ensalada de repollo, ripio, cebolla caramelizada, tomate, lechuga' },
+            { id: 'ham-4', cat: 'hamburguesas', name: 'IMPERIO', price: 19000, desc: 'Pepinillos, queso cheddar, lechuga, cebolla caramelizada, tomate, tocineta' },
+            { id: 'ham-5', cat: 'hamburguesas', name: 'CLÁSICA QUESUDA', price: 23000, desc: '' },
+            { id: 'ham-6', cat: 'hamburguesas', name: 'GRILLÉ', price: 23000, desc: 'Solomito, doble queso mozzarella, lechuga, cebolla caramelizada, tomate, tocineta' },
+            { id: 'ham-7', cat: 'hamburguesas', name: 'DE LA CASA', price: 23000, desc: 'Es una clásica con pollo desmechado' },
+            { id: 'ham-8', cat: 'hamburguesas', name: 'MIXTA O DOBLE', price: 26000, desc: '' },
+            { id: 'ham-9', cat: 'hamburguesas', name: 'MONTAÑERA', price: 26000, desc: 'Es una clásica con carne desmechada y hogao' },
+            { id: 'ham-10', cat: 'hamburguesas', name: 'LA ORGÁSMICA', price: 19000, desc: 'Pan sellado en mantequilla, vegetales, jugosa carne 100% de res, plátano caramelizado, tocineta.' },
+
+            // SALCHIPAPAS
+            { id: 'sal-1', cat: 'salchipapas', name: 'SALCHIPAPA SENCILLA', price: 12000, desc: 'Papas fritas y salchichas' },
+            { id: 'sal-2', cat: 'salchipapas', name: 'SALCHIPAPA TRADICIONAL', price: 15000, desc: 'Papas fritas, salchichas y huevos' },
+            { id: 'sal-3', cat: 'salchipapas', name: 'SALCHICOSTI', price: 24000, desc: '' },
+            { id: 'sal-4', cat: 'salchipapas', name: 'SALCHICERDO', price: 24000, desc: '' },
+            { id: 'sal-5', cat: 'salchipapas', name: 'SALCHIRES', price: 24000, desc: '' },
+            { id: 'sal-6', cat: 'salchipapas', name: 'SALCHIPUNTA', price: 24000, desc: '' },
+
+            // SALCHIPOLLOS
+            { id: 'sp-1', cat: 'salchipollos', name: 'SALCHIPOLLO', price: 20000, desc: '' },
+            { id: 'sp-2', cat: 'salchipollos', name: 'SALCHIPOLLO TOCINETUDA', price: 24000, desc: 'Salchipollo con tocineta ahumada' },
+            { id: 'sp-3', cat: 'salchipollos', name: 'SALCHIPOLLO GRATINADA', price: 24000, desc: 'Salchipollo con queso mozzarella' },
+            { id: 'sp-4', cat: 'salchipollos', name: 'SALCHIPOLLO TOCINETUDA GRATINADA', price: 28000, desc: '' },
+            { id: 'sp-5', cat: 'salchipollos', name: 'DÚO', price: 35000, desc: '' },
+            { id: 'sp-6', cat: 'salchipollos', name: 'TRÍO', price: 45000, desc: 'Papas fritas, salchicha, tocineta, pechuga de pollo BBQ, huevos, queso mozzarella' },
+            { id: 'sp-7', cat: 'salchipollos', name: 'MONSTER', price: 59000, desc: 'Maicitos, papas fritas, salchicha tradicional y ranchera, tocineta, pechuga de pollo BBQ, huevos, queso mozzarella, salsa al gusto' },
+
+            // CHORIPAPAS
+            { id: 'cho-1', cat: 'choripapas', name: 'CHORIPAPA SENCILLA', price: 15000, desc: 'Papas, chorizo, huevos y salsa al gusto' },
+            { id: 'cho-2', cat: 'choripapas', name: 'CHORIPOLLO', price: 25000, desc: '' },
+            { id: 'cho-3', cat: 'choripapas', name: 'CHORISALCHIPAPA', price: 20000, desc: '' },
+            { id: 'cho-4', cat: 'choripapas', name: 'CHORISALCHIPAPA GRATINADA', price: 24000, desc: '' },
+            { id: 'cho-5', cat: 'choripapas', name: 'CHORISALCHIPAPA TOCINETUDA', price: 24000, desc: '' },
+            { id: 'cho-6', cat: 'choripapas', name: 'CHORISALCHIPAPA TOCINETUDA GRATINADA', price: 28000, desc: '' },
+
+            // CHUZOS
+            { id: 'chu-1', cat: 'chuzos', name: 'LONGANIZA', price: 20000, desc: 'Con papa al vapor, ensalada de repollo y arepa.' },
+            { id: 'chu-2', cat: 'chuzos', name: 'CHUZO MIXTO', price: 20000, desc: 'Con papa al vapor, ensalada de repollo y arepa.' },
+            { id: 'chu-3', cat: 'chuzos', name: 'CHUZO DE POLLO', price: 20000, desc: 'Con papa al vapor, ensalada de repollo y arepa.' },
+            { id: 'chu-4', cat: 'chuzos', name: 'CHUZO DE RES', price: 20000, desc: 'Con papa al vapor, ensalada de repollo y arepa.' },
+            { id: 'chu-5', cat: 'chuzos', name: 'CHUZO DE CERDO', price: 20000, desc: 'Con papa al vapor, ensalada de repollo y arepa.' },
+            { id: 'chu-6', cat: 'chuzos', name: 'CHUZO CON FRANCESA', price: 20000, desc: '' },
+            { id: 'chu-7', cat: 'chuzos', name: 'CHUZO ESPECIAL', price: 22000, desc: 'Ensalada de verduras y papas a la francesa' },
+            { id: 'chu-8', cat: 'chuzos', name: 'CHUZO GRATINADO', price: 25000, desc: 'Ensalada de perro, papas a la francesa, tocineta.' },
+
+            // PERROS
+            { id: 'per-1', cat: 'perros', name: 'PERRO SENCILLO', price: 14000, desc: 'Salchicha zenú, tocineta, huevo de codorniz' },
+            { id: 'per-2', cat: 'perros', name: 'PERRO SUIZO', price: 19000, desc: 'Hecho con longaniza zenú' },
+            { id: 'per-3', cat: 'perros', name: 'PERRA', price: 19000, desc: 'Full tocineta, queso, SIN salchicha' },
+            { id: 'per-4', cat: 'perros', name: 'PERRO MONTAÑERO', price: 21000, desc: 'Con salchicha, carne desmechada, huevos de codorniz y tocineta' },
+
+            // MANDINGAS
+            { id: 'man-1', cat: 'mandingas', name: 'MANDINGA MIXTA', price: 25000, desc: 'Papas fritas, carne y pollo desmechado, hogao, huevos y queso mozzarella' },
+            { id: 'man-2', cat: 'mandingas', name: 'MANDINGA DE POLLO Y TOCINETA', price: 25000, desc: 'Papas fritas, pollo desmechado, tocineta, hogao, huevos y queso mozzarella' },
+            { id: 'man-3', cat: 'mandingas', name: 'MANDINGA DE CARNE', price: 25000, desc: 'Papas fritas, carne desmechada, hogao, huevos y queso mozzarella' },
+            { id: 'man-4', cat: 'mandingas', name: 'MANDI DÚO POLLO TOCINETA', price: 35000, desc: '' },
+            { id: 'man-5', cat: 'mandingas', name: 'MANDI TRÍO CON TOCINETA', price: 45000, desc: 'Papas fritas, carne y pollo desmechado, hogao, huevos, queso mozzarella y tocineta' },
+            { id: 'man-6', cat: 'mandingas', name: 'ADICIÓN QUESUDA', price: 4000, desc: '' },
+            { id: 'man-7', cat: 'mandingas', name: 'ADICIÓN RANCHERA', price: 6000, desc: 'Maicitos, tocineta y salchicha ranchera' },
+
+            // CARNES
+            { id: 'car-1', cat: 'carnes', name: 'MEDIO SOLOMITO', price: 24000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-2', cat: 'carnes', name: 'MEDIA PUNTA DE ANCA', price: 24000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-3', cat: 'carnes', name: 'MEDIA CARNE GRATINADA', price: 27000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-4', cat: 'carnes', name: 'MEDIA CARNE CARAMELIZADA', price: 27000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-5', cat: 'carnes', name: 'SOLOMITO', price: 34000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-6', cat: 'carnes', name: 'PUNTA DE ANCA', price: 34000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-7', cat: 'carnes', name: 'CARNE GRATINADA', price: 37000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-8', cat: 'carnes', name: 'COSTILLAS BBQ', price: 34000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-9', cat: 'carnes', name: 'CHURRASCO', price: 38000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+            { id: 'car-10', cat: 'carnes', name: 'CARNE CARAMELIZADA', price: 37000, desc: 'Acompañado de papa francesa, arepa y ensalada de tu preferencia.' },
+
+            // FILETE DE POLLO
+            { id: 'fil-1', cat: 'filete_pollo', name: 'MEDIO FILETE DE POLLO GRATINADO', price: 24000, desc: 'Papa francesa, arepa y ensalada' },
+            { id: 'fil-2', cat: 'filete_pollo', name: 'MEDIO FILETE RANCHERO', price: 30000, desc: 'Papa francesa, arepa, ensalada, tocineta, maicitos y salchicha ranchera' },
+            { id: 'fil-3', cat: 'filete_pollo', name: 'FILETE DE POLLO GRATINADO', price: 34000, desc: 'Papa francesa, arepa y ensalada' },
+            { id: 'fil-4', cat: 'filete_pollo', name: 'FILETE RANCHERO', price: 40000, desc: 'Papa francesa, arepa, ensalada, tocineta, maicitos y salchicha ranchera' },
+
+            // AREPAS Y PATACONES
+            { id: 'are-1', cat: 'arepas_patacones', name: 'AREPA BURGUER', price: 18000, desc: 'Carne y pollo desmechado, huevos de codorniz, queso.' },
+            { id: 'are-2', cat: 'arepas_patacones', name: 'CON POLLO Y TOCINETA', price: 18000, desc: 'Pollo desmechado, huevos de codorniz, queso.' },
+            { id: 'are-3', cat: 'arepas_patacones', name: 'CON CARNE', price: 18000, desc: 'Carne desmechada, huevos de codorniz, queso.' },
+            { id: 'are-4', cat: 'arepas_patacones', name: 'MIXTO', price: 18000, desc: 'Carne y pollo desmechado, huevos de codorniz, queso.' },
+            { id: 'are-5', cat: 'arepas_patacones', name: 'RANCHEPOLLO', price: 24000, desc: 'Carne y pollo desmechado, huevos de codorniz, queso, tocineta, maicitos.' },
+
+            // MAICITOS
+            { id: 'mai-1', cat: 'maicitos', name: 'MAICITOS QUESUDOS', price: 19000, desc: '' },
+            { id: 'mai-2', cat: 'maicitos', name: 'MAICITOS CON TOCINETA', price: 23000, desc: '' },
+            { id: 'mai-3', cat: 'maicitos', name: 'MAICITOS RANCHEROS', price: 26000, desc: 'Maíz tierno, queso, tocineta, pollo, salchicha ranchera' },
+            { id: 'mai-4', cat: 'maicitos', name: 'PAPI BURGUER', price: 22000, desc: 'Papas con carne de hamburguesa, tocineta, queso, huevos de codorniz y cebolla caramelizada.' },
+
+            // PICADAS
+            { id: 'pic-1', cat: 'picadas', name: 'PICADA PARA 3', price: 54000, desc: 'Con ensalada de perro, verdura.' },
+            { id: 'pic-2', cat: 'picadas', name: 'PICADA PARA 4', price: 62000, desc: 'Con ensalada de perro, verdura.' },
+            { id: 'pic-3', cat: 'picadas', name: 'PICADA PARA 5', price: 73000, desc: 'Con ensalada de perro, verdura.' },
+
+            // ADICIONES
+            { id: 'adi-1', cat: 'adiciones', name: 'PAPA', price: 5000, desc: '' },
+            { id: 'adi-2', cat: 'adiciones', name: 'CHORIZO DE POLLO', price: 5000, desc: '' },
+            { id: 'adi-3', cat: 'adiciones', name: 'TOCINETA', price: 5000, desc: '' },
+            { id: 'adi-4', cat: 'adiciones', name: 'PAPA CRIOLLA', price: 5000, desc: '' },
+            { id: 'adi-5', cat: 'adiciones', name: 'HUEVOS', price: 5000, desc: '' },
+            { id: 'adi-6', cat: 'adiciones', name: 'ENSALADA DE PERRO', price: 5000, desc: '' },
+            { id: 'adi-7', cat: 'adiciones', name: 'ENSALADA DE VERDURAS', price: 5000, desc: '' },
+
+            // BEBIDAS
+            { id: 'beb-1', cat: 'bebidas', name: 'GASEOSA PERSONAL', price: 3500, desc: '' },
+            { id: 'beb-2', cat: 'bebidas', name: 'JUGO HIT', price: 3500, desc: '' },
+            { id: 'beb-3', cat: 'bebidas', name: 'MR TEA', price: 3500, desc: '' },
+            { id: 'beb-4', cat: 'bebidas', name: 'GASEOSA LITRO Y MEDIO', price: 9000, desc: '' },
+            { id: 'beb-5', cat: 'bebidas', name: 'GASEOSA 2.5L', price: 12000, desc: '' },
+            { id: 'beb-6', cat: 'bebidas', name: 'JUGO NATURAL EN AGUA', price: 7000, desc: '' },
+            { id: 'beb-7', cat: 'bebidas', name: 'JUGO NATURAL EN LECHE', price: 8000, desc: '' },
+            { id: 'beb-8', cat: 'bebidas', name: 'CERVEZA', price: 4000, desc: 'Aguila light, pilsen, poker' }
+        ];
+
+        // =====================================================================
+        // UTILIDADES
+        // =====================================================================
+        const formatCOP = (v) => '$' + Number(v || 0).toLocaleString('es-CO');
+        const openPopup = (id) => document.getElementById(id)?.classList.remove('hidden');
+        const closePopup = (id) => document.getElementById(id)?.classList.add('hidden');
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+            }, 2200);
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast('Enlace copiado');
+        }
+
+        // =====================================================================
+        // RENDER CATEGORÍAS Y CARTA
+        // =====================================================================
+        function renderCategoryTabs() {
+            const tabsEl = document.getElementById('category-tabs');
+            const allTab = `<button onclick="selectCategory('todas')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${selectedCategory === 'todas' ? 'bg-papi-yellow text-papi-dark shadow' : 'bg-papi-card text-gray-300 border border-white/10 hover:border-papi-yellow'}">Todas</button>`;
+            const catTabs = CATEGORIES.map(c => `
+                <button onclick="selectCategory('${c.id}')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${selectedCategory === c.id ? 'bg-papi-red text-white border border-papi-yellow shadow' : 'bg-papi-card text-gray-300 border border-white/10 hover:border-papi-yellow'}">
+                    <i class="fas ${c.icon} text-[11px]"></i> ${c.label}
+                </button>
+            `).join('');
+            tabsEl.innerHTML = allTab + catTabs;
+        }
+
+        function selectCategory(id) {
+            selectedCategory = id;
+            renderCategoryTabs();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const q = searchQuery.trim().toLowerCase();
+
+            const filteredCats = CATEGORIES.filter(c => selectedCategory === 'todas' || c.id === selectedCategory);
+            let html = '';
+
+            filteredCats.forEach(cat => {
+                const items = MENU_ITEMS.filter(i => {
+                    if (i.cat !== cat.id) return false;
+                    if (!q) return true;
+                    return i.name.toLowerCase().includes(q) || (i.desc && i.desc.toLowerCase().includes(q)) || cat.label.toLowerCase().includes(q);
+                });
+                if (items.length === 0) return;
+
+                html += `
+                    <section class="space-y-2.5">
+                        <div class="flex items-end justify-between border-b-2 border-papi-red pb-1.5">
+                            <div>
+                                <h2 class="font-display text-2xl text-papi-yellow tracking-wider leading-none uppercase">${cat.label}</h2>
+                                ${cat.note ? `<p class="text-[11px] text-papi-cream/75 mt-0.5">${cat.note}</p>` : ''}
+                            </div>
+                            <span class="text-[10px] font-bold bg-papi-red/25 text-papi-yellow px-2.5 py-0.5 rounded-full border border-papi-red/40">${items.length}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${items.map(item => `
+                                <div class="bg-papi-card border border-white/10 hover:border-papi-yellow/60 rounded-2xl p-3.5 flex items-center justify-between gap-3 transition-all shadow">
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="font-bold text-sm text-white leading-snug">${item.name}</h3>
+                                        ${item.desc ? `<p class="text-[11px] text-gray-400 mt-1 leading-snug">${item.desc}</p>` : ''}
+                                        <p class="font-display text-lg text-papi-yellow mt-1.5">${formatCOP(item.price)}</p>
+                                    </div>
+                                    <button onclick="addToCart('${item.id}')" class="bg-papi-yellow hover:bg-papi-amber text-papi-dark font-extrabold w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow active:scale-95 transition-all" aria-label="Agregar ${item.name}">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            if (!html) {
+                html = `<div class="text-center py-10 text-gray-400 text-xs">No encontramos productos que coincidan con "${searchQuery}".</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        // =====================================================================
+        // CARRITO
+        // =====================================================================
+        function addToCart(id) {
+            const product = MENU_ITEMS.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+            updateCartUI();
+            showToast(`${product.name} agregado`);
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const qty = cart.reduce((a, b) => a + b.qty, 0);
+            const subtotal = cart.reduce((a, b) => a + b.price * b.qty, 0);
+            const deliveryType = document.getElementById('delivery-type')?.value || 'Domicilio';
+            const deliveryFee = (qty > 0 && deliveryType === 'Domicilio') ? APP_CONFIG.deliveryFee : 0;
+            const total = subtotal + deliveryFee;
+
+            document.querySelectorAll('.cart-badge').forEach(b => b.textContent = qty);
+            document.getElementById('floating-cart-total').textContent = formatCOP(total);
+            document.getElementById('cart-subtotal').textContent = formatCOP(subtotal);
+            document.getElementById('cart-delivery-fee').textContent = deliveryFee > 0 ? formatCOP(deliveryFee) : '$0';
+            document.getElementById('cart-total').textContent = formatCOP(total);
+
+            const itemsEl = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<div class="text-center py-6 bg-black/30 rounded-2xl text-xs text-gray-400">Tu pedido está vacío. Agrega productos de la carta.</div>`;
+                return;
+            }
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="bg-black/40 border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-white truncate">${item.name}</p>
+                        <p class="text-[11px] text-papi-yellow font-semibold">${formatCOP(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-papi-red text-white font-bold">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-papi-yellow text-papi-dark font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // VISTAS INTERNAS (DUEÑO Y COCINA)
+        // =====================================================================
+        function switchMainView(view) {
+            ['customer-view', 'owner-view', 'kitchen-view'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+            if (view === 'owner') { document.getElementById('owner-view').classList.remove('hidden'); renderOwner(); }
+            else if (view === 'kitchen') { document.getElementById('kitchen-view').classList.remove('hidden'); renderKitchen(); }
+            else document.getElementById('customer-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectInternalLoginRole(role) {
+            selectedInternalRole = role;
+            document.getElementById('role-select-owner').className = role === 'owner' ? 'bg-papi-yellow text-papi-dark font-bold py-2 rounded-lg text-xs uppercase' : 'text-gray-300 font-bold py-2 rounded-lg text-xs uppercase';
+            document.getElementById('role-select-kitchen').className = role === 'kitchen' ? 'bg-papi-red text-white font-bold py-2 rounded-lg text-xs uppercase' : 'text-gray-300 font-bold py-2 rounded-lg text-xs uppercase';
+            document.getElementById('owner-pin-input').value = '';
+        }
+
+        function updateOrderStatus(num, status) {
+            const o = dailyOrders.find(x => x.number === num);
+            if (!o) return;
+            o.status = status;
+            renderOwner();
+            renderKitchen();
+            showToast(`Orden #${num} marcada como ${status}`);
+        }
+
+        function renderOwner() {
+            const totalSales = dailyOrders.reduce((s, o) => s + o.total, 0);
+            document.getElementById('stat-total-sales').textContent = formatCOP(totalSales);
+            document.getElementById('stat-total-orders').textContent = dailyOrders.length;
+            document.getElementById('stat-active-orders').textContent = dailyOrders.filter(o => o.status !== 'listo').length;
+            document.getElementById('stat-completed-orders').textContent = dailyOrders.filter(o => o.status === 'listo').length;
+            const list = document.getElementById('owner-orders-list');
+            if (!dailyOrders.length) {
+                list.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-gray-400 bg-papi-card rounded-2xl">Aún no hay pedidos registrados en esta sesión.</div>`;
+                return;
+            }
+            list.innerHTML = [...dailyOrders].reverse().map(o => `
+                <div class="bg-papi-card border border-white/15 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-display text-xl text-papi-yellow">#${o.number} · ${o.customer}</span>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-papi-red/20 text-papi-yellow">${o.status}</span>
+                    </div>
+                    <ul class="text-xs text-gray-300 space-y-0.5">
+                        ${o.items.map(i => `<li>${i.qty}x ${i.name} (${formatCOP(i.price * i.qty)})</li>`).join('')}
+                    </ul>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/10">
+                        <span class="font-display text-lg text-papi-yellow">${formatCOP(o.total)}</span>
+                        <div class="flex gap-1.5">
+                            ${o.status !== 'listo' ? `<button onclick="updateOrderStatus(${o.number}, 'listo')" class="bg-emerald-500 text-black text-[11px] font-bold px-2.5 py-1 rounded-lg">Marcar Listo</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderKitchen() {
+            const grid = document.getElementById('kitchen-tickets-grid');
+            const active = dailyOrders.filter(o => o.status !== 'listo');
+            if (!active.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 text-xs bg-papi-card rounded-2xl">Sin comandas activas por ahora.</div>`;
+                return;
+            }
+            grid.innerHTML = active.map(o => `
+                <div class="bg-papi-card border-2 border-papi-red rounded-2xl overflow-hidden">
+                    <div class="bg-papi-red px-4 py-2 flex justify-between items-center">
+                        <span class="font-display text-xl">ORDEN #${o.number}</span>
+                        <span class="text-xs font-bold">${o.time}</span>
+                    </div>
+                    <div class="p-4 space-y-2 text-xs">
+                        <p class="font-bold text-white">${o.customer} (${o.deliveryType})</p>
+                        <ul class="space-y-1">${o.items.map(i => `<li><strong class="text-papi-yellow">${i.qty}x</strong> ${i.name}</li>`).join('')}</ul>
+                        ${o.notes ? `<p class="bg-papi-yellow/20 text-papi-yellow p-2 rounded-lg font-medium">${o.notes}</p>` : ''}
+                        <button onclick="updateOrderStatus(${o.number}, 'listo')" class="w-full mt-2 bg-emerald-500 text-black font-bold py-2 rounded-xl uppercase">Listo</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // HORARIO DE ATENCIÓN (17:30 a 23:20)
+        // =====================================================================
+        function updateStoreStatus() {
+            const now = new Date();
+            const mins = now.getHours() * 60 + now.getMinutes();
+            const isOpen = mins >= APP_CONFIG.openMinutes && mins <= APP_CONFIG.closeMinutes;
+            const dot = document.getElementById('store-status-dot');
+            const text = document.getElementById('store-status-text');
+            if (isOpen) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                text.textContent = `Abierto · ${APP_CONFIG.scheduleText}`;
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-papi-yellow';
+                text.textContent = `Todos los días: ${APP_CONFIG.scheduleText}`;
+            }
+        }
+
+        // =====================================================================
+        // INICIALIZACIÓN
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryTabs();
+            renderMenu();
+            updateCartUI();
+            updateStoreStatus();
+
+            document.getElementById('menu-search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderMenu();
+            });
+
+            document.getElementById('floating-cart-btn').addEventListener('click', () => openPopup('cart-popup'));
+            document.getElementById('delivery-type').addEventListener('change', (e) => {
+                document.getElementById('address-wrapper').style.display = e.target.value === 'Recoger en local' ? 'none' : 'block';
+                updateCartUI();
+            });
+
+            document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+                if (cart.length === 0) return showToast('Agrega al menos un producto');
+                const name = document.getElementById('customer-name').value.trim();
+                const type = document.getElementById('delivery-type').value;
+                const payment = document.getElementById('payment-method').value;
+                const address = document.getElementById('customer-address').value.trim();
+                const notes = document.getElementById('customer-notes').value.trim();
+
+                if (!name) return showToast('Escribe tu nombre');
+                if (type === 'Domicilio' && !address) return showToast('Escribe tu dirección y barrio');
+
+                const subtotal = cart.reduce((a, b) => a + b.price * b.qty, 0);
+                const fee = type === 'Domicilio' ? APP_CONFIG.deliveryFee : 0;
+                const total = subtotal + fee;
+                const num = nextOrderNumber++;
+
+                dailyOrders.push({
+                    number: num,
+                    time: new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: true }),
+                    customer: name,
+                    deliveryType: type,
+                    address,
+                    payment,
+                    notes,
+                    status: 'pendiente',
+                    items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+                    total
+                });
+
+                const msg = [
+                    `¡Hola *Papi Henry Comidas Rápidas*! Quiero hacer este pedido (*Orden #${num}*):`,
+                    '',
+                    ...cart.map(i => `• ${i.qty}x ${i.name} (${formatCOP(i.price * i.qty)})`),
+                    '',
+                    `Subtotal: ${formatCOP(subtotal)}`,
+                    `Domicilio: ${formatCOP(fee)}`,
+                    `*Total:* ${formatCOP(total)}`,
+                    `*Cliente:* ${name}`,
+                    `*Entrega:* ${type}`,
+                    ...(type === 'Domicilio' ? [`*Dirección:* ${address}`] : []),
+                    `*Pago:* ${payment}`,
+                    ...(notes ? [`*Notas:* ${notes}`] : [])
+                ].join('\n');
+
+                cart = [];
+                updateCartUI();
+                closePopup('cart-popup');
+                window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            // QR / Compartir
+            const shareUrl = window.location.href.startsWith('http') ? window.location.href : 'https://www.instagram.com/papihenry2020/';
+            const shareInput = document.getElementById('share-url');
+            shareInput.value = shareUrl;
+            shareInput.addEventListener('click', () => copyTextFallback(shareUrl));
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(document.getElementById('qrcode-container'), { text: shareUrl, width: 140, height: 140, colorDark: '#141414', colorLight: '#ffffff' });
+            }
+            document.getElementById('share-btn').addEventListener('click', () => openPopup('share-popup'));
+
+            // Guardar Contacto vCard
+            document.getElementById('save-contact-btn').addEventListener('click', () => {
+                const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Papi Henry Comidas Rápidas\nTEL;TYPE=CELL:+573003389716\nADR:;;Cra. 9 # 49-40;Puerto Berrío;Antioquia;;Colombia\nEND:VCARD`;
+                const a = document.createElement('a');
+                a.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+                a.download = 'PapiHenry.vcf';
+                a.click();
+            });
+
+            // Acceso interno
+            document.getElementById('discreet-staff-btn').addEventListener('click', () => openPopup('owner-pin-popup'));
+            document.getElementById('verify-role-pin-btn').addEventListener('click', () => {
+                const pin = document.getElementById('owner-pin-input').value.trim();
+                const expected = selectedInternalRole === 'kitchen' ? KITCHEN_PIN : OWNER_PIN;
+                if (pin === expected) { closePopup('owner-pin-popup'); switchMainView(selectedInternalRole); }
+                else showToast('PIN incorrecto');
+            });
+        });
+    </script>
+</body>
+</html>
